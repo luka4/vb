@@ -14,7 +14,7 @@ const PORT = Number(process.env.PORT ?? 8080);
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg',
-  '.svg': 'image/svg+xml', '.tif': 'image/tiff', '.pdf': 'application/pdf',
+  '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.tif': 'image/tiff', '.pdf': 'application/pdf',
 };
 const PAGES = { '/': '/index.html', '/mapy': '/mapy.html', '/pobut': '/pobut.html', '/arkush': '/arkush.html', '/perepys': '/perepys.html', '/perepys-1715-1720': '/perepys-1715-1720.html',
   '/perepys-1828': '/perepys-1828.html', ...Object.fromEntries([1672, 1684, 1702, 1711, 1751, 1864].map((y) => [`/opys-${y}`, `/opys-${y}.html`])) };

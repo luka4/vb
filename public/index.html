@@ -4,26 +4,77 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>Великий Бичків на старих мапах</title>
+  <title>Великий Бичків у старих документах</title>
   <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="holovna.css">
+  <script src="menyu.js" type="module"></script>
+  <script src="holovna.js" type="module"></script>
 </head>
 <body class="home">
   <header class="bar">
     <a class="brand" href="./" aria-current="page">Великий Бичків</a>
-    <nav aria-label="Головне меню"><a href="mapy">Мапи</a><a href="pobut">Побут</a>
-      <span role="group" aria-label="Описи"><b>Описи</b><a href="opys-1672">1672</a><a href="opys-1684">1684</a><a href="opys-1702">1702</a><a href="opys-1711">1711</a><a href="opys-1751">1751</a><a href="opys-1864">1864</a></span>
-      <span role="group" aria-label="Переписи"><b>Переписи</b><a href="perepys-1715-1720">1715 і 1720</a><a href="perepys-1828">1828</a><a href="perepys">1921</a></span></nav>
+    <a class="button" href="#dokumenty" data-menu>Меню</a>
   </header>
   <main>
-    <div class="text">
-      <h1>Великий Бичків на старих мапах</h1>
-      <p>Подивіться, яким було селище від 1782 до 1955 року, і порівняйте старі мапи із сучасною.</p>
-      <a class="button" href="mapy">Дивитися мапи</a>
-    </div>
-    <figure role="img" aria-label="Фрагмент рукописної мапи з написом Boczko біля злиття Тиси й Шопурки">
-      <figcaption>Бичків (Boczko) на мапі 1782–1785 років</figcaption>
-    </figure>
+    <section class="mapa">
+      <img class="on" src="img/mapa-1782.webp" alt="Великий Бичків на мапі 1782–1785 років">
+      <img data-src="img/mapa-1896.webp" alt="Великий Бичків на мапі 1896 року">
+      <img data-src="img/mapa-1914.webp" alt="Великий Бичків на мапі 1914 року">
+      <img data-src="img/mapa-1936.webp" alt="Великий Бичків на мапі 1936 року">
+      <img data-src="img/mapa-1940.webp" alt="Великий Бичків на мапі 1940 року">
+      <img data-src="img/mapa-1955.webp" alt="Великий Бичків на мапі 1955 року">
+      <div class="kart">
+        <h1>Великий Бичків</h1>
+        <p class="vstup">Селище між Тисою і Шопуркою в мапах, описах, переписах і газетах. Старі документи прочитано й перекладено.</p>
+        <p><a class="button" href="#richka">Пливти крізь роки</a></p>
+      </div>
+      <div class="chas">
+        <span class="rik" id="rik">1782</span>
+        <label>Змініть рік мапи<input id="roky" type="range" min="0" max="5" step="1" value="0"></label>
+        <p id="pro-mapu" aria-live="polite">На мапі: Boczko. Намальовано від руки, будинки червоні.</p>
+      </div>
+    </section>
+
+    <section class="richka" id="richka">
+      <svg class="ruslo" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
+      <svg class="plit" viewBox="0 0 54 96" aria-hidden="true"><g fill="#d9b478"><rect x="1" y="6" width="9" height="86"/><rect x="12" width="9" height="92"/><rect x="23" y="4" width="9" height="90"/><rect x="34" y="1" width="9" height="93"/><rect x="45" y="7" width="8" height="84"/></g><g fill="#5b3d22"><rect y="16" width="54" height="6"/><rect y="74" width="54" height="6"/></g></svg>
+      <div class="pochatok">
+        <h2>Вниз за течією</h2>
+        <p class="vstup">Колись сюди зганяли плоти з гір. Цей пливе повз документи, від найдавнішого до наших днів.</p>
+      </div>
+      <article class="st">
+        <figure><img src="img/opys-1672.webp" width="1000" height="1641" loading="lazy" alt="Рукописна сторінка опису 1672 року"><figcaption>Опис маєтку, сторінка 3</figcaption></figure>
+        <div class="s"><span class="rik">1672</span><h2>Перші імена</h2><p>119 записів: Симон Синкович, Козма Ерделі, Михайло Чикало з шістьма синами та 50 вівцями. Це найдавніший поіменний список на сайті.</p><a href="opys-1672">Читати опис</a></div>
+      </article>
+      <article class="st">
+        <figure><img src="img/tserkvy-1782.webp" width="1000" height="700" loading="lazy" alt="Бичків на мапі 1782–1785 років"><figcaption>Хрестами позначено церкви, мапа 1782–1785 років</figcaption></figure>
+        <div class="s"><span class="rik">1751</span><h2>Три дерев’яні церкви</h2><p>Архангела Михаїла, святого Миколая і Покрови. Усі криті ґонтом, цвинтарі обгороджено частоколом. А в монастирі з п’яти келій заселена одна.</p><a href="opys-1751">Читати церковний огляд</a></div>
+      </article>
+      <article class="st">
+        <figure><img src="img/shopurka.webp" width="1200" height="900" loading="lazy" alt="Річка Шопурка з гальковими берегами"><figcaption>Шопурка в наш час</figcaption></figure>
+        <div class="s"><span class="rik">1883</span><h2>Плоти за один день</h2><p>Довгими весняними й літніми днями плоти проходили 90–115 кілометрів до Бичкова і Буштина за 8–12 годин. Керували ними зазвичай троє бокорашів.</p><a href="pobut">Як жили в Бичкові</a></div>
+      </article>
+      <article class="st">
+        <figure><img src="img/vulytsia.webp" width="1200" height="675" loading="lazy" alt="Церква і вулиця у Великому Бичкові"><figcaption>Церква й вулиця в наш час</figcaption></figure>
+        <div class="s"><span class="rik">1921</span><h2>Кожна хата і родина</h2><p>1139 записів про будинки і 5571 мешканець Великого й Малого Бичкова та Новоселиці. Можна шукати за прізвищем.</p><a href="perepys">Шукати в переписі</a></div>
+      </article>
+    </section>
+
+    <section class="dokumenty" id="dokumenty">
+      <div><h2>Усі документи</h2><p class="vstup">Поруч з оригіналом стоїть переклад, тож прочитане можна перевірити. Знак [?] означає непевне читання.</p></div>
+      <ul data-dokumenty></ul>
+    </section>
+
+    <section class="sohodni">
+      <img src="img/dolyna-2019.webp" width="1280" height="720" loading="lazy" alt="Тиса і Великий Бичків з висоти, 2019 рік">
+      <div class="kart"><h2>Та сама долина, 2019</h2><p>Тиса тече там само, де на мапі 1782 року. Так Бичків видно з висоти.</p></div>
+    </section>
   </main>
+  <footer>
+    <p class="brand">Великий Бичків</p>
+    <p>Скани описів: Угорський національний архів, <a href="https://archives.hungaricana.hu/" rel="noreferrer">Hungaricana</a>. Мапи: Wikimedia Commons, Бібліотека Конгресу, Archiwum Map WIG. Світлини з Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Velykyi_Bychkiv_2019.jpg" rel="noreferrer">долина</a> – VargaA, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Shopurka.JPG" rel="noreferrer">Шопурка</a> – MSha і <a href="https://commons.wikimedia.org/wiki/File:Wp_vel_bychkov.jpg" rel="noreferrer">вулиця</a> – Водник, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noreferrer">CC BY-SA 3.0</a>. Світлини зменшено, місцями обрізано.</p>
+  </footer>
 </body>
 </html>
