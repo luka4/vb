@@ -1,0 +1,12 @@
+{
+  "name": "velykyi-bychkiv-maps",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.js",
+    "tiles": ".venv/bin/python tools/build_tiles.py",
+    "perepys": "python3 tools/build_perepys.py",
+    "publish-site": "bash tools/publish.sh"
+  }
+}

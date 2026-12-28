@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Мапи – Великий Бичків</title>
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="vendor/leaflet.js" defer></script>
+  <script src="mapy.js" type="module"></script>
+</head>
+<body class="viewer">
+  <header class="bar">
+    <a class="brand" href="./">Великий Бичків</a>
+    <nav aria-label="Головне меню"><a href="mapy" aria-current="page">Мапи</a><a href="pobut">Побут</a>
+      <span role="group" aria-label="Описи"><b>Описи</b><a href="opys-1672">1672</a><a href="opys-1684">1684</a><a href="opys-1702">1702</a><a href="opys-1711">1711</a><a href="opys-1751">1751</a><a href="opys-1864">1864</a></span>
+      <span role="group" aria-label="Переписи"><b>Переписи</b><a href="perepys-1715-1720">1715 і 1720</a><a href="perepys-1828">1828</a><a href="perepys">1921</a></span></nav>
+  </header>
+  <main>
+    <div class="panel">
+      <p class="help">Оберіть рік, і мапа зміниться. Мапу можна рухати, а кнопками + і − наближати.</p>
+      <div class="tools">
+        <div class="step">
+          <button type="button" id="older">◀ Старіша</button>
+          <strong id="now" aria-live="polite"></strong>
+          <button type="button" id="newer">Новіша ▶</button>
+          <span id="name"></span>
+        </div>
+        <label class="fade"><span>Сучасна</span>
+          <input id="opacity" type="range" min="0" max="100" value="100" aria-label="Перехід від сучасної мапи до старої">
+          <span>Стара</span></label>
+        <div class="row"><label><input id="compare" type="checkbox"> Порівняти з</label>
+          <select id="other" aria-label="З якою мапою порівняти"></select></div>
+        <label><input id="landmarks" type="checkbox"> <span>Де церкви <i class="mark church"></i> і цвинтарі <i class="mark cemetery"></i> зараз</span></label>
+      </div>
+      <h2>Усі мапи за роками</h2>
+      <ul class="layers" id="layers"></ul>
+      <details class="legend">
+        <summary>Що означають знаки на мапах</summary>
+        <ul class="signs">
+          <li><img src="znaky/church.webp" alt="" width="48" height="48"> Церква</li>
+          <li><img src="znaky/church2.webp" alt="" width="48" height="48"> Церква з двома вежами</li>
+          <li><img src="znaky/chapel.webp" alt="" width="48" height="48"> Каплиця</li>
+          <li><img src="znaky/cemetery.webp" alt="" width="48" height="48"> Цвинтар</li>
+          <li><img src="znaky/synagogue.webp" alt="" width="48" height="48"> Синагога</li>
+          <li><img src="znaky/house.webp" alt="" width="48" height="48"> Будинок</li>
+          <li><img src="znaky/mill.webp" alt="" width="48" height="48"> Водяний млин</li>
+          <li><img src="znaky/sawmill.webp" alt="" width="48" height="48"> Тартак</li>
+        </ul>
+        <p>Знаки взято з мапи 1955 року. На австро-угорських і чехословацьких мапах вони схожі.</p>
+        <dl>
+          <dt>N., Nagy, V., Vel.</dt><dd>Великий</dd>
+          <dt>K., Kis, M., Malý</dt><dd>Малий</dd>
+          <dt>E. St., Ž. st., Va.</dt><dd>залізнична станція</dd>
+          <dt>H. St., Zast., Vm.</dt><dd>зупинка поїзда</dd>
+          <dt>W. H.</dt><dd>корчма</dd>
+          <dt>p., patak, potok</dt><dd>потік</dd>
+        </dl>
+      </details>
+      <details class="more">
+        <summary>Цілі аркуші мап</summary>
+        <p>Скани цілих мап з полями й підписами. Їх можна наблизити або завантажити.</p>
+        <ul class="scans" id="scans"></ul>
+      </details>
+      <details class="more">
+        <summary>Де шукати номери будинків</summary>
+        <p>На цих мапах номерів будинків немає. Вони є в переписі 1921 року і можуть бути в інших джерелах:</p>
+        <ul>
+          <li><a href="perepys">Перепис 1921 року</a>: старі й нові номери будинків, власники та мешканці.</li>
+          <li><a href="https://matrikula.blog.hu/2026/12/23/karpatalja_maramaros_varmegyei_anyakonyvek_l-z" rel="noreferrer">Метричні книги, перелік</a>: шукати Nagybocskó. Номер вписували не завжди, для перегляду потрібен безкоштовний вхід у FamilySearch.</li>
+          <li><a href="https://maps.arcanum.com/beregovo/" rel="noreferrer">Кадастрові карти Закарпаття</a> і <a href="https://maps.arcanum.com/en/map/cadastral/" rel="noreferrer">кадастрові мапи XIX ст.</a>: на них номери ділянок.</li>
+          <li><a href="https://maps.arcanum.com/en/map/hungary1941/" rel="noreferrer">Військова зйомка Угорщини 1941 року</a>.</li>
+          <li><a href="https://maps.hungaricana.hu/en/" rel="noreferrer">Hungaricana</a>: кадастрові матеріали, фонд S 79.</li>
+          <li><a href="https://digitalcollections.iu.edu/concern/images/j0990q177" rel="noreferrer">Радянська військова мапа «Над-Бочко»</a>, 1:100 000.</li>
+          <li>Державний архів Закарпатської області, Берегове: фонд 125, кадастрові карти 1787–1944.</li>
+        </ul>
+      </details>
+    </div>
+    <div class="mapbox">
+      <div id="map"></div>
+      <span class="tag" id="tagA"></span>
+      <span class="tag" id="tagB" hidden></span>
+      <div id="swipe" role="slider" tabindex="0" aria-label="Межа між двома мапами" aria-valuemin="0" aria-valuemax="100" hidden></div>
+      <div class="notice" id="notice" role="status" hidden></div>
+    </div>
+  </main>
+</body>
+</html>

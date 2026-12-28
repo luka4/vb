@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Опис 1672 року – Великий Бичків</title>
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="perepys.css">
+  <script src="opys.js" type="module"></script>
+</head>
+<body class="census early" data-year="1672">
+  <header class="bar">
+    <a class="brand" href="./">Великий Бичків</a>
+    <nav aria-label="Головне меню"><a href="mapy">Мапи</a><a href="pobut">Побут</a>
+      <span role="group" aria-label="Описи"><b>Описи</b><a href="opys-1672" aria-current="page">1672</a><a href="opys-1684">1684</a><a href="opys-1702">1702</a><a href="opys-1711">1711</a><a href="opys-1751">1751</a><a href="opys-1864">1864</a></span>
+      <span role="group" aria-label="Переписи"><b>Переписи</b><a href="perepys-1715-1720">1715 і 1720</a><a href="perepys-1828">1828</a><a href="perepys">1921</a></span></nav>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>Опис 1672 року</h1>
+      <p>Село Бочко, теперішній Великий Бичків: господарі, желяри, їхня худоба й повинності. Це найдавніший поіменний список на цьому сайті.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Розділи опису">
+      <button type="button" role="tab" id="tab-search" aria-controls="search">Пошук</button>
+      <button type="button" role="tab" id="tab-charts" aria-controls="charts">Графіки</button>
+      <button type="button" role="tab" id="tab-notes" aria-controls="notes">Примітки</button>
+      <button type="button" role="tab" id="tab-about" aria-controls="about">Довідка</button>
+    </div>
+    <p id="status" role="status">Завантаження…</p>
+
+    <section id="search" role="tabpanel" aria-labelledby="tab-search" hidden>
+      <div class="find">
+        <input id="q" type="search" placeholder="Прізвище або ім’я" aria-label="Пошук за прізвищем або іменем господаря чи сина"
+          autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+        <div class="switch" role="group" aria-label="Який список показувати">
+          <button type="button" data-part="">Усі</button><button type="button" data-part="c">Господарі</button><button type="button" data-part="i">Желяри</button>
+        </div>
+      </div>
+      <div class="chips" id="hints"></div>
+      <button type="button" class="plain" id="tune" aria-expanded="false" aria-controls="filters">Фільтри й порядок</button>
+      <div class="filters" id="filters">
+        <label><span>Худоба</span><select id="stock"></select></label>
+        <label><span>Порядок</span><select id="sort"></select></label>
+      </div>
+      <div class="found"><p id="count" role="status"></p><div class="chips" id="active"></div></div>
+      <div id="list"></div>
+    </section>
+
+    <section id="charts" role="tabpanel" aria-labelledby="tab-charts" hidden>
+      <div class="scope"><p>Натисніть на стовпчик або рядок, щоб побачити ці господарства в пошуку.</p></div>
+      <div id="tiles"></div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section id="notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
+      <p class="lead">Текст за сторінками: курсивом оригінал, переважно угорською, поруч переклад. Сторінка 6 – повністю, сторінки 1 і 7 – лише уривки, бо їхніх сканів немає. Сторінки 3–5 – це таблиця, вона вся в «Пошуку». Натисніть на ім’я, щоб відкрити картку людини.</p>
+      <div class="chips" id="jump"></div>
+      <div id="notes-list"></div>
+      <p class="lead">Знак [?] стоїть там, де прочитання непевне, […] – де текст пропущено або його не видно. Скорочені слова розписано повністю, наголоси над угорськими літерами спрощено. Флорин і денар – гроші, кебель – міра зерна. Куниця – мабуть, шкурка, яку давали як податок.</p>
+    </section>
+
+    <section id="about" class="prose" role="tabpanel" aria-labelledby="tab-about" hidden>
+      <h2>Що це за опис</h2>
+      <p>Це урбар: власник маєтку записував своїх селян, їхню худобу й повинності. Його складено 12 вересня 1672 року для князя і княгині Трансильванії. Дружин і дочок у ньому немає, а сини пораховані без імен, тож кількість жителів із нього не порахувати.</p>
+      <h2>Який це Бичків</h2>
+      <p>У документі просто «Bocsko», на березі Тиси. Сусіди – Karaczonfalva і Lunka. Багато тих самих людей записано тут і 1684 року, а 1702 року їхні родини живуть у селі, яке вже названо Nagy Bocsko, тобто Великий Бичків.</p>
+      <h2>Чи є тут Лукачуки</h2>
+      <p>Ні, і імені Лукач серед господарів теж немає. Є <a href="opys-1672?fam=Луцак">Деметер Лучак</a> з трьома синами, але це інше прізвище.</p>
+      <h2>Хто записаний і через дванадцять років</h2>
+      <p>1684 року є люди з такими самими іменами й прізвищами: Онофре і Деметер Зубачі, Тамаш Кадар, Симон Гук, Іван Воробець, Мигаль і Андраш Курти, Михайло і Степан Чикали, Іван Корш, Іван Ворокта, Деметер Лучак, Козма Ерделі. Дванадцять років – небагато, тож часто це, мабуть, ті самі люди, але документ цього не каже.</p>
+      <h2>Чи є церква, цвинтар і номери хат</h2>
+      <p>Церкви й цвинтаря не згадано. Записано лише, що священник тримає один наділ без податку. Номерів хат немає: числа біля імен – це порядок у списку. У селі було 24 наділи.</p>
+      <h2>Як читати</h2>
+      <ul>
+        <li><b>Господар</b>, incola: селянин, який мав господарство.</li>
+        <li><b>Желяр</b>, inquilinus: не мав свого наділу. У тексті сказано, що двоє пустих дворищ тримали прийшлі желяри.</li>
+        <li><b>Наділ</b>, sessio: дворище з полем. Його частку записано лише в першого господаря – чверть.</li>
+        <li>Знак ≈ біля прізвища означає, що написання різне або непевне і збіг лише ймовірний.</li>
+      </ul>
+      <h2>Наскільки це точно</h2>
+      <ul>
+        <li>Прочитання зробив ШІ. Імена й числа взято з того прочитання, вдруге зі сканом їх не звірено. Текст у «Примітках» звірено й доповнено зі сканів, крім місць, де написано інакше.</li>
+        <li>Знак [?] мають 26 зі 119 записів.</li>
+        <li>З підсумками писаря збіглися кількість людей, сини, коні, воли, вівці й вулики. Не збіглося: корів за рядками 246, а в писаря 241; свиней 216, а в писаря 217. Обидві різниці на сторінці 5.</li>
+      </ul>
+      <h2>Джерело</h2>
+      <p>Угорський національний архів, E 156, a, fasc. 149, no. 019, сторінки 1–7: <a href="https://archives.hungaricana.hu/hu/urbarium/view/hu_mnl_ol_e156_a_fasc149_no019/?document=1&amp;pg=2" target="_blank" rel="noopener noreferrer">відкрити скан</a>.</p>
+    </section>
+  </main>
+  <div id="tip" hidden></div>
+</body>
+</html>
