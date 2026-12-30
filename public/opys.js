@@ -1,5 +1,5 @@
 // Спільний код чотирьох сторінок /opys-1672, /opys-1684, /opys-1702 і /opys-1711. Рік узято з <body data-year>
-import { $, chip, columns, count, el, external, figure, fold, hits, latin, lit, opysChips, opysRows, OPYSY, plural, ranked, showTab, similar, table, tally, toDoc, wireTabs, words } from './perepys-spilne.js';
+import { $, chip, columns, count, el, external, figure, fold, hits, latin, lit, opysChips, opysRows, OPYSY, opysYear, plural, ranked, showTab, similar, table, tally, toDoc, wireTabs, words } from './perepys-spilne.js';
 
 const YEAR = Number(document.body.dataset.year);
 const DOC = {
@@ -235,7 +235,7 @@ function familyTable() {
   const others = (f) => f.opysy.filter((l, i) => OPYSY[i] !== YEAR && l.length).length + f.old.filter((l) => l.length).length + (f.mid.length ? 1 : 0) + (f.living ? 1 : 0);
   const rows = families.filter(others).sort((a, b) => others(b) - others(a) || b.here.length - a.here.length || a.fam.localeCompare(b.fam, 'uk'));
   const cell = (l, page) => el('td', {}, l.length ? (page === `opys-${YEAR}` ? String(l.length) : link(page, 'fam', l[0].fam, String(l.length))) : '');
-  return el('div', { className: 'scroll' }, el('table', {}, head(['Прізвище', ...OPYSY, 1715, 1720, 1828, 1921].map(String)), el('tbody', {}, rows.map((f) => {
+  return el('div', { className: 'scroll' }, el('table', {}, head(['Прізвище', ...OPYSY.map(opysYear), 1715, 1720, 1828, 1921].map(String)), el('tbody', {}, rows.map((f) => {
     const b = el('button', { type: 'button', className: 'link' }, f.fam);
     b.onclick = () => show({ fam: f.fam });
     return el('tr', {}, el('td', {}, f.maybe ? '≈ ' : '', b), f.opysy.map((l, i) => cell(l, `opys-${OPYSY[i]}`)), f.old.map((l) => cell(l, 'perepys-1715-1720')),

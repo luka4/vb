@@ -17,7 +17,7 @@ const TYPES = {
   '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.tif': 'image/tiff', '.pdf': 'application/pdf',
 };
 const PAGES = { '/': '/index.html', '/mapy': '/mapy.html', '/pobut': '/pobut.html', '/arkush': '/arkush.html', '/perepys': '/perepys.html', '/perepys-1715-1720': '/perepys-1715-1720.html',
-  '/perepys-1828': '/perepys-1828.html', '/napad-1750': '/napad-1750.html', ...Object.fromEntries([1672, 1684, 1702, 1711, 1751, 1864].map((y) => [`/opys-${y}`, `/opys-${y}.html`])) };
+  '/perepys-1828': '/perepys-1828.html', '/napad-1750': '/napad-1750.html', ...Object.fromEntries([1489, 1672, 1684, 1702, 1711, 1751, 1864].map((y) => [`/opys-${y}`, `/opys-${y}.html`])) };
 
 function resolve(pathname) {
   const path = PAGES[pathname] ?? pathname;

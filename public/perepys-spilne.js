@@ -67,21 +67,22 @@ export function similar(q, vocabulary) {
 }
 
 /** Скільки людей у списку мають слово, що починається на t */
-export const hits = (people, t) => people.filter((p) => words(`${p.ua} ${p.orig} ${p.fam ?? ''}`).includes(` ${t}`)).length;
-/** Описи маєтку: кожен рік – окрема сторінка /opys-РІК */
-export const OPYSY = [1672, 1684, 1702, 1711];
+export const hits = (people, t) => people.filter((p) => words(`${p.ua} ${p.orig} ${p.fam ?? ''} ${p.also ?? ''}`).includes(` ${t}`)).length;
+/** Описи маєтку: кожен рік – окрема сторінка /opys-РІК. 1489 – імена з книги Белая, там кілька списків одразу */
+export const OPYSY = [1489, 1672, 1684, 1702, 1711];
+export const opysYear = (y) => (y === 1489 ? '1489–1678' : String(y));
 /** Рядки картки «Те саме прізвище» в описах, крім року skip */
 export const opysRows = (opysy, p, row, skip) => opysy.filter((o) => o.year !== skip).flatMap((o) => {
   const same = o.people.filter((x) => x.fam === p.fam);
   if (!p.fam || !same.length) return [];
   const href = `opys-${o.year}?fam=${encodeURIComponent(p.fam)}`;
-  return [row(`Те саме прізвище, ${o.year}`, p.maybe || same.every((x) => x.maybe) ? '≈ ' : '', el('a', { href }, [...new Set(same.map((x) => x.ua))].join(', ')))];
+  return [row(`Те саме прізвище, ${opysYear(o.year)}`, p.maybe || same.every((x) => x.maybe) ? '≈ ' : '', el('a', { href }, [...new Set(same.map((x) => x.ua))].join(', ')))];
 });
 /** Кнопки під пошуком: у яких описах є люди з таким словом */
 export const opysChips = (opysy, t, q, skip) => {
   const found = opysy.filter((o) => o.year !== skip).map((o) => [o.year, hits(o.people, t)]).filter(([, n]) => n);
   return found.length ? [el('span', {}, found.length > 1 ? 'Є і в описах:' : 'Є і в описі:'),
-    ...found.map(([y, n]) => chip(`${y} (${n}) →`, () => location.assign(`opys-${y}?q=${encodeURIComponent(q.trim())}`)))] : [];
+    ...found.map(([y, n]) => chip(`${opysYear(y)} (${n}) →`, () => location.assign(`opys-${y}?q=${encodeURIComponent(q.trim())}`)))] : [];
 };
 export const chip = (text, run, small, label) => {
   const b = el('button', { type: 'button' }, text, small ? el('small', {}, ` ${small}`) : null);

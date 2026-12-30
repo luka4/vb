@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Імена кріпаків, 1489–1720 роки – Великий Бичків</title>
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="menyu.js" type="module"></script>
+  <link rel="stylesheet" href="perepys.css">
+  <link rel="stylesheet" href="dokument.css">
+  <script src="dokument.js" type="module"></script>
+  <script src="opys-1489.js" type="module"></script>
+</head>
+<body class="census early dok bez-nomeriv">
+  <header class="bar">
+    <a class="brand" href="./">Великий Бичків</a>
+    <a class="button" href="./#dokumenty" data-menu>Меню</a>
+  </header>
+  <main>
+    <aside class="pro" id="pro" aria-label="Про документ">
+      <div class="pro-in">
+        <h1>Імена кріпаків, 1489–1720</h1>
+        <div class="fold">
+          <p><b>Це не оригінал, а передрук.</b> Угорський історик Вілмош Белай виписав імена бичківців зі старих списків і 1943 року надрукував їх у книзі. Серед них є найдавніші імена на цьому сайті.</p>
+          <dl class="fakty">
+            <dt>Записано</dt><dd>423 імені з дев’яти списків</dd>
+            <dt>Роки</dt><dd>списки писали з 1489 до 1720 року</dd>
+            <dt>Немає</dt><dd>віку, худоби, повинностей і майже всіх жінок</dd>
+            <dt>Книга</dt><dd><a href="https://adatbank.ro/html/alcim_pdf3409.pdf#page=12" target="_blank" rel="noopener noreferrer">Белай, 1943, с. 127–130</a></dd>
+          </dl>
+          <form class="start" role="search">
+            <label for="start-q">Знайти людину</label>
+            <input id="start-q" type="search" placeholder="Прізвище або ім’я" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+            <button type="submit" class="button">Шукати</button>
+          </form>
+        </div>
+        <nav class="zmist u-vstupi" aria-label="Зміст">
+          <a class="vstup-lnk" href="#pro" aria-current="location">Вступ</a>
+          <div role="tablist" aria-orientation="vertical" aria-label="Розділи">
+            <button type="button" role="tab" id="tab-search" aria-controls="search">Пошук</button>
+            <button type="button" role="tab" id="tab-charts" aria-controls="charts">Графіки</button>
+            <button type="button" role="tab" id="tab-notes" aria-controls="notes">Примітки</button>
+            <button type="button" role="tab" id="tab-about" aria-controls="about">Довідка</button>
+          </div>
+          <ol class="pidzmist"></ol>
+        </nav>
+      </div>
+    </aside>
+    <div class="sprava">
+      <figure class="arkush">
+        <div class="vikno">
+          <div class="kadr" style="--r:0.5311">
+            <img src="img/arkush-1489.webp" width="1368" height="2576" alt="Сторінка 128 книги Белая: надрукований список імен">
+            <button type="button" class="mitka" style="left:29.6%;top:18.28%;width:29.72%;height:2.19%" aria-pressed="false" aria-label="Наблизити: Helena filia Lucae"></button>
+            <button type="button" class="mitka" style="left:4.39%;top:50.43%;width:20.39%;height:2.19%" aria-pressed="false" aria-label="Наблизити: Jac. presbiter"></button>
+            <button type="button" class="mitka" style="left:4.39%;top:57.56%;width:91.24%;height:5.76%" aria-pressed="false" aria-label="Наблизити: 1605. Bedei Janos; Kis Griga…"></button>
+            <button type="button" class="mitka" style="left:4.39%;top:91.5%;width:91.27%;height:3.97%" aria-pressed="false" aria-label="Наблизити: Sisvak Ivan, Pavel (krajnik)"></button>
+          </div>
+        </div>
+        <figcaption>
+          <div class="teksty" aria-live="polite">
+            <div class="rd on"><p>Не рукопис, а сторінка 128 книги 1943 року, набрана заново для інтернету. Тут імена 1548–1678 років.</p></div>
+            <div class="rd"><p lang="la">Helena filia Lucae</p><p>1571 рік. Олена, донька Луки. Єдина жінка, яку в цих списках XVI століття названо на ім’я.</p></div>
+            <div class="rd"><p lang="la">Jac. presbiter</p><p>1572–1575 роки. Яків, священник. Прізвища не записано.</p></div>
+            <div class="rd"><p lang="hu">1605. Bedei Janos; Kis Griga; Mosicz Janos…</p><p>1605 року записано лише сімох: Янош Бедеї, Грига Кіш, Янош Мошіц та інші.</p></div>
+            <div class="rd"><p lang="hu">Sisvak Ivan, Pavel (krajnik)</p><p>1678 рік. Павел Шишвак – крайник. За Белаєм, це селянин із певними пільгами.</p></div>
+          </div>
+          <button type="button" class="button dali" data-start="Прочитати рядок" data-end="Уся сторінка">Прочитати рядок</button>
+        </figcaption>
+      </figure>
+      <div class="tilo" id="dokument">
+    <p id="status" role="status">Завантаження…</p>
+
+    <section id="search" role="tabpanel" aria-labelledby="tab-search" hidden>
+      <h2 class="vyd">Пошук</h2>
+      <p class="lead">Імена взято з книги 1943 року, а не з самих документів.</p>
+      <div class="find">
+        <input id="q" type="search" placeholder="Прізвище або ім’я" aria-label="Пошук за прізвищем або іменем"
+          autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+      </div>
+      <div class="chips" id="hints"></div>
+      <button type="button" class="plain" id="tune" aria-expanded="false" aria-controls="filters">Список і порядок</button>
+      <div class="filters" id="filters">
+        <label><span>Список</span><select id="y"></select></label>
+        <label><span>Порядок</span><select id="sort"></select></label>
+      </div>
+      <div class="found"><p id="count" role="status"></p><div class="chips" id="active"></div></div>
+      <div id="list"></div>
+    </section>
+
+    <section id="charts" role="tabpanel" aria-labelledby="tab-charts" hidden>
+      <h2 class="vyd">Графіки</h2>
+      <div class="scope"><p>Натисніть на рядок, щоб побачити ці імена в пошуку.</p></div>
+      <div id="tiles"></div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section id="notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
+      <h2 class="vyd">Примітки</h2>
+      <p class="lead">Що ще книга каже про Бичків. Курсивом угорський текст Белая, поруч переклад. Самі імена – у «Пошуку».</p>
+      <section class="latin">
+        <h2 class="sheet-no">Про село</h2>
+        <div class="links"><a href="https://adatbank.ro/html/alcim_pdf3409.pdf#page=12" target="_blank" rel="noopener noreferrer">Сторінка 127</a></div>
+        <ul>
+          <li><div><p lang="hu">Bocskó (Nagy-) (1373. Bochkou, Bochko, 1555. Nagy Boczko, ma Nagybocskó).</p><p>Великий Бичків. 1373 року його писали Bochkou і Bochko, 1555 року – Nagy Boczko.</p></div></li>
+          <li><div><p lang="hu">A tiszaparti Nagybocskó XIV. sz. eleji megülésű. Neve szláv, de nem rutén alapítóitól származik.</p><p>Великий Бичків над Тисою заселено на початку XIV століття. Назва слов’янська, але походить не від засновників-русинів.</p></div></li>
+          <li><div><p lang="hu">A XV. sz. végétől a Drágfiak tulajdonában lévő, 8 falura kiterjedő uradalom központja. A család kihalása után a kincstáré lesz.</p><p>З кінця XV століття це центр маєтку Драґфі, до якого належало вісім сіл. Коли рід вимер, маєток перейшов до казни.</p></div></li>
+          <li><div><p lang="hu">Román-rutén jobbágyság lakta, ma rutén.</p><p>Жили тут кріпаки, румуни й русини, а тепер село русинське. «Тепер» – це 1943 рік.</p></div></li>
+        </ul>
+      </section>
+      <section class="latin">
+        <h2 class="sheet-no">Хто володів селом</h2>
+        <div class="links"><a href="https://adatbank.ro/html/alcim_pdf3403.pdf#page=27" target="_blank" rel="noopener noreferrer">Сторінки 49–53</a><span class="sub">Переказ третього розділу книги, а не переклад.</span></div>
+        <ul>
+          <li><div><p><b>1373</b></p><p>Бичків разом із сусідньою Білою Церквою (Fejéregyháza) дістався синам Саса.</p></div></li>
+          <li><div><p><b>1439</b></p><p>Бичків і Луг (Lonka) просить собі угорський дворянин. Він скаржиться, що селами незаконно володіють двоє русинів, Gyergesov і Petresov. Белай гадає, що це могли бути місцеві кенези.</p></div></li>
+          <li><div><p><b>1442</b></p><p>Обидва села отримує румунська шляхта з Карачонфалви (Karácsonyfalva).</p></div></li>
+          <li><div><p><b>1448</b></p><p>Їхню частину перебирає Мигаль Татул, найбільший тоді землевласник Мараморощини. Белай пише, що в другій половині XV століття ніде в комітаті не було стільки нападів на хати й пограбувань кріпаків, як тут.</p></div></li>
+          <li><div><p><b>До 1555</b></p><p>Маєтком володіють Драґфі. 1542 року в селі 25 порт, 1550 року – 22. Порта – одиниця, за якою рахували податок.</p></div></li>
+          <li><div><p><b>1572</b></p><p>Казна віддає маєток у заставу Мигалю Бюді за 5600 флоринів. Пізніше його тримає Ласло Карої, а 1600 року – двоє його зятів, Іштван Банфі (25 порт) і Міклош Ерделі (10 порт).</p></div></li>
+          <li><div><p><b>1672</b></p><p>Маєток збирає в одних руках дружина князя Михайла Апафі. Того ж року складено <a href="opys-1672">опис 1672 року</a>.</p></div></li>
+        </ul>
+      </section>
+      <section class="latin">
+        <h2 class="sheet-no">Назви 1373 року</h2>
+        <div class="links"><a href="https://adatbank.ro/html/alcim_pdf3409.pdf#page=15" target="_blank" rel="noopener noreferrer">Сторінка 130</a><span class="sub">Назви місцевостей навколо Бичкова з грамоти 1373 року. Пояснення додано на сайті, у книзі їх немає.</span></div>
+        <ul>
+          <li><div><p lang="la">Soproch (patak)</p><p>Потік, мабуть, Шопурка.</p></div></li>
+          <li><div><p lang="la">Rahow (patak)</p><p>Потік Рахів.</p></div></li>
+          <li><div><p lang="la">Vyssow (Vyzou) (patak)</p><p>Річка Вишів (Вішеу).</p></div></li>
+          <li><div><p lang="la">Kozou alio nomine Borkut</p><p>Козов [?], інакше Боркут. Боркутами звуть джерела кислої мінеральної води.</p></div></li>
+          <li><div><p lang="la">Kishauas</p><p>Угорською «мала полонина».</p></div></li>
+          <li><div><p lang="la">Fenys (patak), Fenyespathaka</p><p>Потік Фенис [?].</p></div></li>
+          <li><div><p lang="la">Berch, Bolveylg (völgy), Kyuesd, Mezespathaka</p><p>Берч, долина Болвейлґ, Кевешд і потік Мезеш [?].</p></div></li>
+        </ul>
+      </section>
+    </section>
+
+    <section id="about" class="prose" role="tabpanel" aria-labelledby="tab-about" hidden>
+      <h2 class="vyd">Довідка</h2>
+      <h2>Чому це не оригінал</h2>
+      <p>Самих списків 1489–1605 років ми не бачили. Белай читав їх в архівах, виписав імена й надрукував у додатку до книги «Суспільство і національності Мараморощини». Тож між документом і цією сторінкою стоять його прочитання, друк 1943 року й новий набір тексту для інтернету. На кожному кроці могли з’явитися помилки.</p>
+      <p>Хто хоче побачити оригінал, може шукати його за позначкою в картці, наприклад Dec. B. 1018. Чи є ці документи в інтернеті, не з’ясовано.</p>
+      <h2>Звідки кожен список</h2>
+      <ul>
+        <li><b>1489</b>: акт з архіву Лелеського монастиря, троє імен.</li>
+        <li><b>1548–1550</b>: справа про землі біля Чорної Тиси. Казна й шляхта з Нижньої Рони сперечалися, котра річка Чорна Тиса, а котра Біла. Бичківці свідчили, тож ці 15 імен – мабуть, свідки, а не все село.</li>
+        <li><b>1571</b> і <b>1572–1575</b>: здебільшого реєстри десятини, яку збирали свиньми, бджолами та іншим.</li>
+        <li><b>1605</b>: реєстр державного податку.</li>
+        <li><b>1678</b>: опис маєтку. Окремо записано втікачів, усі вони жили в Трансильванії.</li>
+        <li><b>1672–1696</b>: чотири описи маєтку. Два з них прочитано на сайті зі сканів: <a href="opys-1672">1672</a> і <a href="opys-1684">1684</a>.</li>
+        <li><b>1715</b> і <b>1720</b>: <a href="perepys-1715-1720">державні переписи</a>, їх теж прочитано на сайті зі сканів.</li>
+      </ul>
+      <h2>Чому люди мають угорські імена</h2>
+      <p>Писарі перекладали імена латиною або угорською. Белай скоротив латинські: Jo. – це Johannes, тобто Іван, Lad. – Ladislaus. Частина прізвищ каже, звідки людина або хто вона: Тарацкезі – з Тересви, Кевешліґеті – з Драгова, Влах і Олаг – волох, Орос – русин.</p>
+      <h2>Чому не варто рахувати жителів</h2>
+      <ul>
+        <li>У списках 1572–1575, 1672–1696 і 1720 років Белай лишив тільки імена, яких не було раніше. Якщо людини там немає, вона могла й далі жити в селі.</li>
+        <li>Одну людину могли записати кілька разів під різними написаннями.</li>
+        <li>Записували господарів. Жінки трапляються майже тільки як вдови.</li>
+      </ul>
+      <h2>Як читати</h2>
+      <ul>
+        <li>Під українським іменем стоїть написання з книги. У дужках – інші варіанти, які знайшов Белай.</li>
+        <li><b>Rel.</b> (relicta) – вдова. <b>Presbiter</b>, <b>plebanus</b> – священник. <b>Krajnik</b> – крайник, за Белаєм селянин із певними пільгами.</li>
+        <li>Знак [?] стоїть там, де читання непевне або в передруці помилка.</li>
+        <li>Знак ≈ біля прізвища означає, що написання різне і збіг лише ймовірний.</li>
+      </ul>
+      <h2>Наскільки це точно</h2>
+      <p>Імена звірено з текстом книги: пропущених немає. Українське читання зробив ШІ, воно приблизне, бо в XVI столітті ту саму літеру писали по-різному. Імена, спільні зі сканами 1672, 1684, 1715 і 1720 років, Белай здебільшого читав так само, як на цьому сайті. Де інакше, сказано в картці.</p>
+      <h2>Джерело</h2>
+      <p>Bélay Vilmos. Máramaros megye társadalma és nemzetiségei. A megye betelepülésétől a XVIII. század elejéig. Budapest, 1943, с. 127–130. Електронна бібліотека Adatbank: <a href="https://adatbank.ro/cedula.php?kod=774" target="_blank" rel="noopener noreferrer">уся книга за розділами</a>, <a href="https://adatbank.ro/html/alcim_pdf3409.pdf#page=12" target="_blank" rel="noopener noreferrer">сторінки про Бичків</a>, <a href="https://adatbank.ro/html/alcim_pdf3410.pdf" target="_blank" rel="noopener noreferrer">пояснення скорочень</a>.</p>
+    </section>
+      </div>
+    </div>
+  </main>
+  <div id="tip" hidden></div>
+</body>
+</html>
