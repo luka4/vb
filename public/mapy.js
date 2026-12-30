@@ -3,30 +3,33 @@ const L = window.L;
 const HOME = [47.9685, 24.008];
 const MODERN = 'osm';
 
-const [{ layers, scans }, landmarks] = await Promise.all(
-  ['data/maps.json', 'data/landmarks.json'].map((u) => fetch(u).then((r) => r.json())),
-).catch((e) => {
+const { layers, scans } = await fetch('data/maps.json').then((r) => r.json()).catch((e) => {
   $('notice').textContent = 'Не вдалося завантажити мапи. Оновіть сторінку.';
   $('notice').hidden = false;
   throw e;
 });
 const byId = new Map(layers.map((l) => [l.id, l]));
 
-// Стан живе в адресі: #шар/zoom/lat/lng[/порівняння]
+// Стан живе в адресі: #шар/zoom/lat/lng/порівняння («-» – порівняння вимкнено).
+// Типово: найстаріша мапа поруч із найновішою, тобто сучасною.
+const OFF = '-';
 const [hId, hz, hLat, hLng, hOther] = location.hash.slice(1).split('/');
 const state = {
-  id: byId.has(hId) ? hId : (byId.has('1896') ? '1896' : layers[0].id),
-  other: byId.has(hOther) || hOther === MODERN ? hOther : null,
+  id: byId.has(hId) ? hId : layers[0].id,
+  other: byId.has(hOther) ? hOther : MODERN,
+  compare: hOther !== OFF,
   opacity: 1,
   split: 0.5,
 };
+// Мапу немає сенсу порівнювати з нею самою: тоді праворуч сучасна
+const other = () => (!state.compare ? null : state.other === state.id ? MODERN : state.other);
 
 const map = L.map('map', { minZoom: 10, maxZoom: 18, zoomControl: false });
 L.control.zoom({ zoomInTitle: 'Наблизити', zoomOutTitle: 'Віддалити' }).addTo(map);
 const home = L.control({ position: 'topleft' });
 home.onAdd = () => {
   const btn = el('button', { type: 'button', className: 'home-view', textContent: 'До Бичкова' });
-  btn.onclick = () => map.setView(HOME, 14);
+  btn.onclick = goHome;
   L.DomEvent.disableClickPropagation(btn);
   return btn;
 };
@@ -41,7 +44,10 @@ L.control.scale({ imperial: false }).addTo(map);
 map.attributionControl.setPrefix(false);
 map.on('popupopen', (e) => e.popup.getElement().querySelector('.leaflet-popup-close-button')?.setAttribute('aria-label', 'Закрити'));
 const okView = [hz, hLat, hLng].every((v) => v && Number.isFinite(+v));
-map.setView(okView ? [+hLat, +hLng] : HOME, okView ? +hz : 14);
+// На широкому екрані ближче, щоб найстаріша мапа, яка охоплює лише село, заповнила його
+function goHome() { map.setView(HOME, map.getSize().x > 760 ? 15 : 14); }
+if (okView) map.setView([+hLat, +hLng], +hz);
+else goHome();
 
 // Порядок знизу вгору: сучасна мапа, стара (A), права половина (B: сучасна підкладка + друга стара)
 const pane = (name, z) => Object.assign(map.createPane(name), {}).style.zIndex = z;
@@ -68,24 +74,33 @@ function oldMap(l, p) {
 
 let a = null;
 let b = [];
+let shown = null;
 function draw() {
   a?.remove();
   b.forEach((x) => x.remove());
   const l = byId.get(state.id);
+  const with_ = other();
   a = oldMap(l, 'left').setOpacity(state.opacity).addTo(map);
   b = [];
-  if (state.other) {
+  if (with_) {
     b.push(osm('right').addTo(map));
-    if (state.other !== MODERN) b.push(oldMap(byId.get(state.other), 'right').addTo(map));
+    if (with_ !== MODERN) b.push(oldMap(byId.get(with_), 'right').addTo(map));
   }
-  $('compare').checked = !!state.other;
-  $('swipe').hidden = $('tagB').hidden = !state.other;
-  $('tagA').textContent = $('now').textContent = l.year;
-  $('name').textContent = l.title;
+  $('compare').checked = !!with_;
+  $('swipe').hidden = $('tagB').hidden = !with_;
+  $('tagA').textContent = l.year;
+  $('tagB').textContent = with_ === MODERN ? 'Сучасна' : byId.get(with_)?.year ?? '';
   $('older').disabled = l === layers[0];
   $('newer').disabled = l === layers.at(-1);
-  $('tagB').textContent = state.other === MODERN ? 'Сучасна' : byId.get(state.other)?.year ?? '';
-  renderList();
+  $('years').value = layers.indexOf(l);
+  $('years').setAttribute('aria-valuetext', `${l.year}: ${l.title}`);
+  for (const o of $('other').options) o.disabled = o.value === l.id;
+  $('other').value = with_ ?? (state.other === l.id ? MODERN : state.other);
+  if (shown !== l) {
+    shown = l;
+    $('about').replaceChildren(...about(l));
+    $('panel').scrollTop = 0;
+  }
   clip();
   save();
   hint();
@@ -97,8 +112,8 @@ function clip() {
   const nw = map.containerPointToLayerPoint([0, 0]);
   const at = map.containerPointToLayerPoint([x, 0]).x;
   const rect = (l, r) => `polygon(${l}px ${nw.y}px, ${r}px ${nw.y}px, ${r}px ${nw.y + h}px, ${l}px ${nw.y + h}px)`;
-  map.getPane('left').style.clipPath = state.other ? rect(nw.x, at) : '';
-  map.getPane('right').style.clipPath = state.other ? rect(at, nw.x + w) : '';
+  map.getPane('left').style.clipPath = state.compare ? rect(nw.x, at) : '';
+  map.getPane('right').style.clipPath = state.compare ? rect(at, nw.x + w) : '';
   $('swipe').style.left = `${x}px`;
   $('swipe').setAttribute('aria-valuenow', Math.round(state.split * 100));
 }
@@ -125,8 +140,7 @@ function hint() {
 }
 function save() {
   const c = map.getCenter();
-  const parts = [state.id, map.getZoom(), c.lat.toFixed(5), c.lng.toFixed(5)];
-  if (state.other) parts.push(state.other);
+  const parts = [state.id, map.getZoom(), c.lat.toFixed(5), c.lng.toFixed(5), state.compare ? state.other : OFF];
   history.replaceState(null, '', `#${parts.join('/')}`);
   sessionStorage.setItem('mapy', location.hash);
 }
@@ -149,49 +163,38 @@ function about(l) {
   if (l.scan) links.append(link(`arkush?id=${l.scan}`, l.scan_text ?? 'Уся мапа з підписами'));
   links.append(link(l.url, `Джерело: ${l.source}`));
   links.className = 'links';
-  return el('div', { className: 'about' },
+  const facts = el('dl');
+  const fact = (name, text) => facts.append(el('dt', { textContent: name }), el('dd', { textContent: text }));
+  fact('Назва на мапі', l.name);
+  if (l.scale) fact('Масштаб', `${l.scale} (${scaleText(l.scale)})`);
+  fact('Можливий зсув', l.accuracy);
+  return [
+    el('h1', { textContent: l.year }),
+    el('p', { className: 'title', textContent: l.title }),
     el('p', { textContent: l.about }),
-    el('p', { className: 'meta', textContent: `Назва на мапі: ${l.name}. ${l.scale ? `Масштаб ${l.scale}. ` : ''}Може бути зсунута відносно сучасної: ${l.accuracy}.` }),
-    links);
+    facts, links,
+  ];
 }
 
-const items = new Map();
-for (const l of layers) {
-  const btn = el('button', { type: 'button' },
-    el('span', { className: 'year', textContent: l.year }), el('span', { textContent: l.title }),
-    el('span', { className: 'scale', textContent: l.scale ? scaleText(l.scale) : 'Масштаб не визначено' }));
-  btn.onclick = () => { state.id = l.id; draw(); };
-  const li = el('li', {}, btn);
-  items.set(l.id, { li, btn, l });
-  $('layers').append(li);
-}
-function renderList() {
-  for (const { li, btn, l } of items.values()) {
-    const on = l.id === state.id;
-    btn.setAttribute('aria-pressed', on);
-    li.querySelector('.about')?.remove();
-    if (on) li.append(about(l));
-  }
-}
-
-const step = (d) => {
-  state.id = layers[layers.indexOf(byId.get(state.id)) + d].id;
+const go = (i) => {
+  state.id = layers[i].id;
   draw();
 };
+const step = (d) => go(layers.indexOf(byId.get(state.id)) + d);
 $('older').onclick = () => step(-1);
 $('newer').onclick = () => step(1);
+$('years').max = layers.length - 1;
+$('years').style.setProperty('--n', layers.length - 1);
+$('years').oninput = () => go(+$('years').value);
 
-$('other').append(el('option', { value: MODERN, textContent: 'Сучасна мапа' }),
-  ...layers.map((l) => el('option', { value: l.id, textContent: `${l.year}: ${l.title}` })));
-$('other').value = state.other ?? MODERN;
-function compare(on) {
-  const was = state.other;
-  state.other = on ? $('other').value : null;
-  draw();
-  if (on && !was) notice('Тягніть червоний кружок ліворуч або праворуч.');
-}
-$('other').onchange = () => compare(true);
-$('compare').onchange = () => compare($('compare').checked);
+$('other').append(el('option', { value: MODERN, textContent: 'Сучасна' }),
+  ...layers.toReversed().map((l) => el('option', { value: l.id, textContent: `${l.year}: ${l.title}` })));
+$('other').onchange = () => { state.other = $('other').value; state.compare = true; draw(); };
+$('compare').onchange = () => { state.compare = $('compare').checked; draw(); };
+$('fade').onclick = () => {
+  $('fader').hidden = !$('fader').hidden;
+  $('fade').setAttribute('aria-expanded', !$('fader').hidden);
+};
 $('opacity').oninput = () => { state.opacity = $('opacity').value / 100; a.setOpacity(state.opacity); };
 
 const swipe = $('swipe');
@@ -209,15 +212,6 @@ swipe.onkeydown = (e) => {
 map.on('move zoom resize viewreset', clip);
 map.on('moveend', save);
 
-const KIND = { church: 'Церква', cemetery: 'Цвинтар' };
-const label = (m) => (!m.name ? KIND[m.kind] : /^(церква|храм|цвинтар)/i.test(m.name) ? m.name : `${KIND[m.kind]}: ${m.name}`);
-const marks = L.layerGroup(landmarks.filter((m) => KIND[m.kind]).map((m) => {
-  return L.marker([m.lat, m.lon], {
-    title: label(m), alt: label(m), icon: L.divIcon({ className: `mark ${m.kind}`, iconSize: [34, 34] }),
-  }).bindPopup(el('span', { textContent: label(m) }));
-}));
-$('landmarks').onchange = () => ($('landmarks').checked ? marks.addTo(map) : marks.remove());
-
 for (const s of scans) {
   $('scans').append(el('li', {}, el('a', { href: `arkush?id=${s.id}` },
     el('span', { className: 'year', textContent: s.year }),
@@ -225,3 +219,4 @@ for (const s of scans) {
 }
 
 draw();
+if (!hId) notice('Тягніть червоний кружок ліворуч або праворуч.');

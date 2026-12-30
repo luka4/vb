@@ -89,7 +89,7 @@ Python-середовище: `uv venv .venv && uv pip install --python .venv/bin
 - Церковний огляд 1751, ДАЗО, ф. 151, оп. 1, спр. 1290 і 839; видання Véghseő та ін., Ніредьгаза, 2015, с. 408–409, 476–477, https://web.archive.org/web/2022id_/http://real.mtak.hu/39973/1/can_vis_munkacs_1750_1752_mta_repozitorium.pdf
 - Pesty Frigyes kéziratos helynévtára 1864, Máramaros vármegye (Дебрецен, 2023), https://mnhp.unideb.hu/kiadvanyok/pesty/pesty_maramaros.pdf, с. 39 файлу; рукопис Fol. Hung. 1114/27
 - Hungaricana, перепис 1921 року (KANepszaml_012): списки будинків і родинні аркуші
-- © OpenStreetMap contributors (ODbL): сучасна підкладка, церкви й цвинтарі. Шкіл селища в OSM немає.
+- © OpenStreetMap contributors (ODbL): сучасна підкладка.
 
 ## Точність прив'язки
 

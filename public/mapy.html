@@ -19,24 +19,23 @@
     <a class="button" href="./#dokumenty" data-menu>Меню</a>
   </header>
   <main>
-    <div class="panel">
-      <p class="help">Оберіть рік, і мапа зміниться. Мапу можна рухати, а кнопками + і − наближати.</p>
-      <div class="tools">
+    <div class="panel" id="panel">
+      <div class="tools" role="group" aria-label="Керування мапою">
         <div class="step">
-          <button type="button" id="older">◀ Старіша</button>
-          <strong id="now" aria-live="polite"></strong>
-          <button type="button" id="newer">Новіша ▶</button>
-          <span id="name"></span>
+          <button type="button" id="older" title="Старіша мапа" aria-label="Старіша мапа"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6"/></svg></button>
+          <input id="years" type="range" min="0" step="1" value="0" aria-label="Рік мапи">
+          <button type="button" id="newer" title="Новіша мапа" aria-label="Новіша мапа"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg></button>
         </div>
-        <label class="fade"><span>Сучасна</span>
+        <div class="with">
+          <label><input id="compare" type="checkbox" checked> Порівняти з</label>
+          <select id="other" aria-label="З якою мапою порівняти"></select>
+          <button type="button" id="fade" title="Прозорість старої мапи" aria-label="Прозорість старої мапи" aria-expanded="false" aria-controls="fader"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path class="half" d="M10 3a7 7 0 0 1 0 14z"/></svg></button>
+        </div>
+        <label class="fade" id="fader" hidden><span>Сучасна</span>
           <input id="opacity" type="range" min="0" max="100" value="100" aria-label="Перехід від сучасної мапи до старої">
           <span>Стара</span></label>
-        <div class="row"><label><input id="compare" type="checkbox"> Порівняти з</label>
-          <select id="other" aria-label="З якою мапою порівняти"></select></div>
-        <label><input id="landmarks" type="checkbox"> <span>Де церкви <i class="mark church"></i> і цвинтарі <i class="mark cemetery"></i> зараз</span></label>
       </div>
-      <h2>Усі мапи за роками</h2>
-      <ul class="layers" id="layers"></ul>
+      <article class="about" id="about" aria-live="polite"></article>
       <details class="legend">
         <summary>Що означають знаки на мапах</summary>
         <ul class="signs">
