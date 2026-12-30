@@ -15,6 +15,7 @@ const ROZDILY = [
     ['perepys-1828', '1828', 'Працівники маєтку'],
     ['perepys', '1921', 'Хати й родини'],
   ] },
+  { name: 'Події', img: 'dovbush-1746', pos: '50% 15%', docs: [['napad-1750', '1750', 'Напад опришків']] },
   { name: 'Побут', img: 'shopurka', docs: [['pobut', '1796–1943', 'Як жили в Бичкові']] },
 ];
 
@@ -37,7 +38,7 @@ const menu = document.createElement('dialog');
 menu.className = 'menu';
 menu.setAttribute('aria-label', 'Меню');
 menu.innerHTML = `<div class="menu-top"><a class="brand" href="./">Великий Бичків</a><button type="button" class="button" data-close>Закрити</button></div>
-  <div class="menu-grid">${ROZDILY.map((r) => `<section><img data-src="img/${r.img}.webp" alt=""><h2>${r.name}</h2><ul>${r.docs.map(row).join('')}</ul></section>`).join('')}</div>`;
+  <div class="menu-grid">${ROZDILY.map((r) => `<section><img data-src="img/${r.img}.webp" alt=""${r.pos ? ` style="object-position:${r.pos}"` : ''}><h2>${r.name}</h2><ul>${r.docs.map(row).join('')}</ul></section>`).join('')}</div>`;
 document.body.append(menu);
 
 const show = (i) => {
