@@ -10,27 +10,69 @@
   <link rel="stylesheet" href="style.css">
   <script src="menyu.js" type="module"></script>
   <link rel="stylesheet" href="perepys.css">
+  <link rel="stylesheet" href="dokument.css">
+  <script src="dokument.js" type="module"></script>
   <script src="perepys-1715-1720.js" type="module"></script>
 </head>
-<body class="census early">
+<body class="census early dok">
   <header class="bar">
     <a class="brand" href="./">Великий Бичків</a>
     <a class="button" href="./#dokumenty" data-menu>Меню</a>
   </header>
   <main>
-    <div class="intro">
-      <h1>Переписи 1715 і 1720 років</h1>
-      <p>Великий Бичків: голови господарств, їхня рілля та сіножаті. Номерів будинків тоді не записували.</p>
-    </div>
-    <div class="tabs" role="tablist" aria-label="Розділи переписів">
-      <button type="button" role="tab" id="tab-search" aria-controls="search">Пошук</button>
-      <button type="button" role="tab" id="tab-charts" aria-controls="charts">Графіки</button>
-      <button type="button" role="tab" id="tab-notes" aria-controls="notes">Примітки</button>
-      <button type="button" role="tab" id="tab-about" aria-controls="about">Довідка</button>
-    </div>
+    <aside class="pro" id="pro" aria-label="Про документ">
+      <div class="pro-in">
+        <h1>Переписи 1715 і 1720 років</h1>
+        <div class="fold">
+          <p>Перші загальнодержавні переписи Угорського королівства. Їх робили для податку, тому записували лише голів господарств, їхню ріллю та сіножаті.</p>
+          <dl class="fakty">
+            <dt>Записано</dt><dd>87 садиб 1715 року, з них 25 покинутих, і 67 господарств 1720 року</dd>
+            <dt>Немає</dt><dd>дружин, дітей і номерів хат</dd>
+            <dt>Оригінал</dt><dd>Угорський національний архів, N&nbsp;78 і N&nbsp;79</dd>
+          </dl>
+          <form class="start" role="search">
+            <label for="start-q">Знайти людину</label>
+            <input id="start-q" type="search" placeholder="Прізвище або ім’я" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+            <button type="submit" class="button">Шукати</button>
+          </form>
+        </div>
+        <nav class="zmist u-vstupi" aria-label="Зміст">
+          <a class="vstup-lnk" href="#pro" aria-current="location">Вступ</a>
+          <div role="tablist" aria-orientation="vertical" aria-label="Розділи переписів">
+            <button type="button" role="tab" id="tab-search" aria-controls="search">Пошук</button>
+            <button type="button" role="tab" id="tab-charts" aria-controls="charts">Графіки</button>
+            <button type="button" role="tab" id="tab-notes" aria-controls="notes">Примітки</button>
+            <button type="button" role="tab" id="tab-about" aria-controls="about">Довідка</button>
+          </div>
+          <ol class="pidzmist"></ol>
+        </nav>
+      </div>
+    </aside>
+    <div class="sprava">
+      <figure class="arkush">
+        <div class="vikno">
+          <div class="kadr mapa-k" style="--r:1.4243">
+            <img src="img/mapa-1766.webp" width="1900" height="1334" alt="Бичків на мапі 1766–1768 років">
+            <button type="button" class="mitka" style="left:47.37%;top:41.98%;width:17.37%;height:14.99%" aria-pressed="false" aria-label="Наблизити: Тут Шопурка впадає в Тису. Обидві річки згадано в примітках 1720 року, і це одна з ознак, що список саме бичківський."></button>
+            <button type="button" class="mitka" style="left:71.58%;top:17.62%;width:26.84%;height:19.87%" aria-pressed="false" aria-label="Наблизити: Sag Mühl"></button>
+            <button type="button" class="mitka" style="left:43.68%;top:74.59%;width:7.89%;height:9.00%" aria-pressed="false" aria-label="Наблизити: Хрестом позначено церкву."></button>
+          </div>
+        </div>
+        <figcaption>
+          <div class="teksty" aria-live="polite">
+            <div class="rd on"><p>Бичків через пів століття після цих переписів: мапа 1766–1768 років, червоним позначено хати.</p></div>
+            <div class="rd"><p>Тут Шопурка впадає в Тису. Обидві річки згадано в примітках 1720 року, і це одна з ознак, що список саме бичківський.</p></div>
+            <div class="rd"><p lang="de">Sag Mühl</p><p>Лісопилка.</p></div>
+            <div class="rd"><p>Хрестом позначено церкву.</p></div>
+          </div>
+          <button type="button" class="button dali" data-start="Роздивитися" data-end="Уся мапа">Роздивитися</button>
+        </figcaption>
+      </figure>
+      <div class="tilo" id="dokument">
     <p id="status" role="status">Завантаження…</p>
 
     <section id="search" role="tabpanel" aria-labelledby="tab-search" hidden>
+      <h2 class="vyd">Пошук</h2>
       <div class="find">
         <input id="q" type="search" placeholder="Прізвище або ім’я" aria-label="Пошук за прізвищем або іменем"
           autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
@@ -51,18 +93,21 @@
     </section>
 
     <section id="charts" role="tabpanel" aria-labelledby="tab-charts" hidden>
+      <h2 class="vyd">Графіки</h2>
       <div class="scope"><p>Натисніть на стовпчик або рядок, щоб побачити ці господарства в пошуку.</p></div>
       <div id="tiles"></div>
       <div class="grid" id="grid"></div>
     </section>
 
     <section id="notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
+      <h2 class="vyd">Примітки</h2>
       <p class="lead">Що писарі зазначили про землю, ліс, річки й заробітки села. Курсивом латинський оригінал, поруч переклад.</p>
       <div id="notes-list"></div>
       <p class="lead">Латину прочитано зі сканів, скорочення розкрито, а знак [?] стоїть там, де прочитання непевне. Кубул – міра зерна, нею міряли й ріллю. Суми без позначки стоять у стовпці флоринів.</p>
     </section>
 
     <section id="about" class="prose" role="tabpanel" aria-labelledby="tab-about" hidden>
+      <h2 class="vyd">Довідка</h2>
       <h2>Що це за переписи</h2>
       <p>Перші загальнодержавні переписи Угорського королівства. Їх робили для податку, тому записували лише голів господарств і те, що вони мали. Дружин, дітей та інших мешканців немає, тож кількість жителів із цих списків не порахувати.</p>
       <h2>Чи є тут Малий Бичків</h2>
@@ -92,6 +137,8 @@
       <h2>Джерела</h2>
       <p>Угорський національний архів: <a id="a-1715" target="_blank" rel="noopener noreferrer">перепис 1715 року, N 78</a>, і <a id="a-1720" target="_blank" rel="noopener noreferrer">перепис 1720 року, N 79</a>. На обох сторінках є скани.</p>
     </section>
+      </div>
+    </div>
   </main>
   <div id="tip" hidden></div>
 </body>

@@ -1,4 +1,4 @@
-import { $, chip, columns, count, el, external, figure, fold, latin, lit, opysChips, opysRows, OPYSY, plural, ranked, showTab, similar, table, tally, wireTabs, words } from './perepys-spilne.js';
+import { $, chip, columns, count, el, external, figure, fold, latin, lit, opysChips, opysRows, OPYSY, plural, ranked, showTab, similar, table, tally, toDoc, wireTabs, words } from './perepys-spilne.js';
 
 const [lists, older, { houses }, ...opysy] = await Promise.all(['data/perepys-1828.json', 'data/perepys-1715-1720.json', 'data/perepys.json', ...OPYSY.map((y) => `data/opys-${y}.json`)].map((u) => fetch(u).then((r) => {
   if (!r.ok) throw new Error(r.status);
@@ -76,7 +76,7 @@ function go(change, push = true) {
   history[push ? 'pushState' : 'replaceState'](null, '', p.size ? `?${p}` : location.pathname);
   render();
 }
-const show = (change) => { go({ ...BLANK, ...change }); scrollTo(0, 0); };
+const show = (change) => { go({ ...BLANK, ...change }); toDoc(); };
 
 /* ---------- Пошук ---------- */
 function query() {
@@ -90,7 +90,7 @@ function query() {
 }
 const personLink = (p) => {
   const b = el('button', { type: 'button', className: 'link' }, p.ua);
-  b.onclick = () => { go({ dim: p.id }); scrollTo(0, 0); };
+  b.onclick = () => { go({ dim: p.id }); toDoc(); };
   return b;
 };
 
@@ -115,7 +115,7 @@ function inside(p) {
     const x = p.l.people[p.l.people.indexOf(p) + d];
     if (!x) return null;
     const b = el('button', { type: 'button' }, d < 0 ? `← ${x.ua}` : `${x.ua} →`);
-    b.onclick = () => { go({ dim: x.id }); scrollTo(0, 0); };
+    b.onclick = () => { go({ dim: x.id }); toDoc(); };
     return b;
   };
   return el('div', { className: 'inside' }, el('table', { className: 'facts' }, el('tbody', {}, rows)),

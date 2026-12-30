@@ -1,4 +1,6 @@
 // Спільне для сторінок /perepys і /perepys-1715-1720: пошук, графіки, підказка, вкладки
+import { toDoc } from './dokument.js';
+export { toDoc };
 export const $ = (id) => document.getElementById(id);
 export function el(tag, props = {}, ...kids) {
   const n = document.createElement(tag);
@@ -162,14 +164,15 @@ export function showTab(tabs, active) {
     $(`tab-${t}`).setAttribute('aria-selected', t === active);
     $(`tab-${t}`).tabIndex = t === active ? 0 : -1;
   }
+  document.dispatchEvent(new Event('dokument:tab'));
 }
 export function wireTabs(open) {
   const tabs = [...document.querySelectorAll('[role=tab]')];
   for (const [i, b] of tabs.entries()) {
-    b.onclick = () => open(b.id.slice(4));
+    b.onclick = () => { open(b.id.slice(4)); toDoc(); };
     b.onkeydown = (e) => {
-      const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
-      if (step) { const t = tabs[(i + step + tabs.length) % tabs.length]; t.focus(); t.click(); }
+      const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -1, ArrowDown: 1 }[e.key];
+      if (step) { e.preventDefault(); const t = tabs[(i + step + tabs.length) % tabs.length]; t.focus({ preventScroll: true }); t.click(); }
     };
   }
 }

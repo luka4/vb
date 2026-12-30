@@ -10,27 +10,70 @@
   <link rel="stylesheet" href="style.css">
   <script src="menyu.js" type="module"></script>
   <link rel="stylesheet" href="perepys.css">
+  <link rel="stylesheet" href="dokument.css">
+  <script src="dokument.js" type="module"></script>
   <script src="opys.js" type="module"></script>
 </head>
-<body class="census early" data-year="1684">
+<body class="census early dok" data-year="1684">
   <header class="bar">
     <a class="brand" href="./">Великий Бичків</a>
     <a class="button" href="./#dokumenty" data-menu>Меню</a>
   </header>
   <main>
-    <div class="intro">
-      <h1>Опис 1684 року</h1>
-      <p>Великий Бичків: господарі з віком, їхні сини, худоба й повинності.</p>
-    </div>
-    <div class="tabs" role="tablist" aria-label="Розділи опису">
-      <button type="button" role="tab" id="tab-search" aria-controls="search">Пошук</button>
-      <button type="button" role="tab" id="tab-charts" aria-controls="charts">Графіки</button>
-      <button type="button" role="tab" id="tab-notes" aria-controls="notes">Примітки</button>
-      <button type="button" role="tab" id="tab-about" aria-controls="about">Довідка</button>
-    </div>
+    <aside class="pro" id="pro" aria-label="Про документ">
+      <div class="pro-in">
+        <h1>Опис 1684 року</h1>
+        <div class="fold">
+          <p>Це не державний перепис, а урбар: власник маєтку записував своїх селян, їхню худобу й повинності. Тут є вік господарів та імена їхніх синів.</p>
+          <dl class="fakty">
+            <dt>Коли</dt><dd>26–28 квітня 1684 року</dd>
+            <dt>Записано</dt><dd>106 людей: господарі, желяри, втікачі та священник</dd>
+            <dt>Немає</dt><dd>дружин і дочок</dd>
+            <dt>Оригінал</dt><dd><a href="https://archives.hungaricana.hu/hu/urbarium/view/hu_mnl_ol_e156_a_fasc148_no037/?document=1&amp;pg=6" target="_blank" rel="noopener noreferrer">Угорський національний архів</a></dd>
+          </dl>
+          <form class="start" role="search">
+            <label for="start-q">Знайти людину</label>
+            <input id="start-q" type="search" placeholder="Прізвище або ім’я" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+            <button type="submit" class="button">Шукати</button>
+          </form>
+        </div>
+        <nav class="zmist u-vstupi" aria-label="Зміст">
+          <a class="vstup-lnk" href="#pro" aria-current="location">Вступ</a>
+          <div role="tablist" aria-orientation="vertical" aria-label="Розділи опису">
+            <button type="button" role="tab" id="tab-search" aria-controls="search">Пошук</button>
+            <button type="button" role="tab" id="tab-charts" aria-controls="charts">Графіки</button>
+            <button type="button" role="tab" id="tab-notes" aria-controls="notes">Примітки</button>
+            <button type="button" role="tab" id="tab-about" aria-controls="about">Довідка</button>
+          </div>
+          <ol class="pidzmist"></ol>
+        </nav>
+      </div>
+    </aside>
+    <div class="sprava">
+      <figure class="arkush">
+        <div class="vikno">
+          <div class="kadr" style="--r:1.5644">
+            <img src="img/arkush-1684.webp" width="1275" height="815" alt="Верх сторінки 7 опису 1684 року">
+            <button type="button" class="mitka" style="left:24.16%;top:0.25%;width:40.39%;height:30.43%" aria-pressed="false" aria-label="Наблизити: Possessio Bocsko."></button>
+            <button type="button" class="mitka" style="left:3.76%;top:46.01%;width:95.92%;height:12.27%" aria-pressed="false" aria-label="Наблизити: Katyanik Szimjon, Annorum 50. Vaszilia, 8. Egy kenyeren vadnak."></button>
+            <button type="button" class="mitka" style="left:3.76%;top:85.89%;width:94.51%;height:13.25%" aria-pressed="false" aria-label="Наблизити: Erdeli Kozma, 70. Vaszilia, 3."></button>
+          </div>
+        </div>
+        <figcaption>
+          <div class="teksty" aria-live="polite">
+            <div class="rd on"><p>Початок таблиці, верх сторінки 7: ім’я і вік господаря, його сини, а далі худоба.</p></div>
+            <div class="rd"><p lang="la">Possessio Bocsko.</p><p>Село Бочко.</p></div>
+            <div class="rd"><p lang="hu">Katyanik Szimjon, Annorum 50. Vaszilia, 8. Egy kenyeren vadnak.</p><p>Симйон Катяник, 50 років, його син Василь, 8 років. Живуть на одному хлібі, тобто ведуть спільне господарство.</p></div>
+            <div class="rd"><p lang="hu">Erdeli Kozma, 70. Vaszilia, 3.</p><p>Козма Ерделі, 70 років. Малому Василеві три. Господар із таким іменем записаний тут і 1672 року.</p></div>
+          </div>
+          <button type="button" class="button dali" data-start="Прочитати рядок" data-end="Уся сторінка">Прочитати рядок</button>
+        </figcaption>
+      </figure>
+      <div class="tilo" id="dokument">
     <p id="status" role="status">Завантаження…</p>
 
     <section id="search" role="tabpanel" aria-labelledby="tab-search" hidden>
+      <h2 class="vyd">Пошук</h2>
       <div class="find">
         <input id="q" type="search" placeholder="Прізвище або ім’я" aria-label="Пошук за прізвищем або іменем господаря чи сина"
           autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
@@ -51,12 +94,14 @@
     </section>
 
     <section id="charts" role="tabpanel" aria-labelledby="tab-charts" hidden>
+      <h2 class="vyd">Графіки</h2>
       <div class="scope"><p>Натисніть на стовпчик або рядок, щоб побачити ці господарства в пошуку.</p></div>
       <div id="tiles"></div>
       <div class="grid" id="grid"></div>
     </section>
 
     <section id="notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
+      <h2 class="vyd">Примітки</h2>
       <p class="lead">Повний текст сторінок 11–13 за порядком: курсивом оригінал, угорською або латиною, поруч переклад. Сторінки 7–10 – це таблиця, вона вся в «Пошуку». Натисніть на ім’я, щоб відкрити картку людини.</p>
       <div class="chips" id="jump"></div>
       <div id="notes-list"></div>
@@ -64,6 +109,7 @@
     </section>
 
     <section id="about" class="prose" role="tabpanel" aria-labelledby="tab-about" hidden>
+      <h2 class="vyd">Довідка</h2>
       <h2>Що це за опис</h2>
       <p>Це не державний перепис, а урбар: власник маєтку записував своїх селян, їхню худобу й повинності. Опис Бичківського маєтку складено 26–28 квітня 1684 року. Дружин і дочок у ньому немає, тож кількість жителів із нього не порахувати.</p>
       <h2>Який це Бичків</h2>
@@ -94,6 +140,8 @@
       <h2>Джерело</h2>
       <p>Угорський національний архів, E 156, a, fasc. 148, no. 037, сторінки 6–14: <a href="https://archives.hungaricana.hu/hu/urbarium/view/hu_mnl_ol_e156_a_fasc148_no037/?document=1&amp;pg=6" target="_blank" rel="noopener noreferrer">відкрити скан</a>.</p>
     </section>
+      </div>
+    </div>
   </main>
   <div id="tip" hidden></div>
 </body>

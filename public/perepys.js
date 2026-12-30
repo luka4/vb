@@ -1,4 +1,4 @@
-import { $, chip, columns, count, el, external, figure, fmt, fold, hideTip, hits, key, latin, lit, opysChips, OPYSY, plural, ranked, showTab, showTip, similar, table, tally, wireTabs, words } from './perepys-spilne.js';
+import { $, chip, columns, count, el, external, figure, fmt, fold, hideTip, hits, key, latin, lit, opysChips, OPYSY, plural, ranked, showTab, showTip, similar, table, tally, toDoc, wireTabs, words } from './perepys-spilne.js';
 
 const [{ houses, nations }, oldLists, lists1828, ...opysy] = await Promise.all(['data/perepys.json', 'data/perepys-1715-1720.json', 'data/perepys-1828.json', ...OPYSY.map((y) => `data/opys-${y}.json`)].map((u) => fetch(u).then((r) => {
   if (!r.ok) throw new Error(r.status);
@@ -71,7 +71,7 @@ function go(change, push = true) {
   render();
 }
 /** Перехід із графіка: чистий пошук з одним фільтром, місцевість зберігається. */
-const show = (change) => { go({ ...BLANK, d: S.d, ...change }); scrollTo(0, 0); };
+const show = (change) => { go({ ...BLANK, d: S.d, ...change }); toDoc(); };
 
 const inPlace = (h) => !S.d || h.place === S.d || String(h.d) === S.d;
 
@@ -139,7 +139,7 @@ function peopleTable(list, tokens, withHouse) {
 const houseName = (h) => (h.num ? `№ ${h.no}` : 'без номера');
 function houseLink(h) {
   const b = el('button', { type: 'button', className: 'link' }, houseName(h));
-  b.onclick = () => { go({ dim: h.no }); scrollTo(0, 0); };
+  b.onclick = () => { go({ dim: h.no }); toDoc(); };
   return b;
 }
 
@@ -148,7 +148,7 @@ function inside(h, tokens) {
     const x = houses[h.i + d];
     if (!x) return null;
     const b = el('button', { type: 'button' }, d < 0 ? `← ${houseName(x)}` : `${houseName(x)} →`);
-    b.onclick = () => { go({ dim: x.no }); scrollTo(0, 0); };
+    b.onclick = () => { go({ dim: x.no }); toDoc(); };
     return b;
   };
   const oldSheet = h.old && h.fam?.old && h.fam.old !== '0' ? `У родинному аркуші старий номер записано як ${h.fam.old}.` : '';

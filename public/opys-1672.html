@@ -10,27 +10,72 @@
   <link rel="stylesheet" href="style.css">
   <script src="menyu.js" type="module"></script>
   <link rel="stylesheet" href="perepys.css">
+  <link rel="stylesheet" href="dokument.css">
+  <script src="dokument.js" type="module"></script>
   <script src="opys.js" type="module"></script>
 </head>
-<body class="census early" data-year="1672">
+<body class="census early dok" data-year="1672">
   <header class="bar">
     <a class="brand" href="./">Великий Бичків</a>
     <a class="button" href="./#dokumenty" data-menu>Меню</a>
   </header>
   <main>
-    <div class="intro">
-      <h1>Опис 1672 року</h1>
-      <p>Село Бочко, теперішній Великий Бичків: господарі, желяри, їхня худоба й повинності. Це найдавніший поіменний список на цьому сайті.</p>
-    </div>
-    <div class="tabs" role="tablist" aria-label="Розділи опису">
-      <button type="button" role="tab" id="tab-search" aria-controls="search">Пошук</button>
-      <button type="button" role="tab" id="tab-charts" aria-controls="charts">Графіки</button>
-      <button type="button" role="tab" id="tab-notes" aria-controls="notes">Примітки</button>
-      <button type="button" role="tab" id="tab-about" aria-controls="about">Довідка</button>
-    </div>
+    <aside class="pro" id="pro" aria-label="Про документ">
+      <div class="pro-in">
+        <h1>Опис 1672 року</h1>
+        <div class="fold">
+          <p>Це урбар: власник маєтку записував своїх селян, їхню худобу й повинності. Складено його для князя і княгині Трансильванії. Це найдавніший поіменний список на цьому сайті.</p>
+          <dl class="fakty">
+            <dt>Коли</dt><dd>12 вересня 1672 року</dd>
+            <dt>Записано</dt><dd>119 людей, їхня худоба й кількість синів</dd>
+            <dt>Немає</dt><dd>дружин, дочок та імен синів</dd>
+            <dt>Оригінал</dt><dd><a href="https://archives.hungaricana.hu/hu/urbarium/view/hu_mnl_ol_e156_a_fasc149_no019/?document=1&amp;pg=2" target="_blank" rel="noopener noreferrer">Угорський національний архів</a></dd>
+          </dl>
+          <form class="start" role="search">
+            <label for="start-q">Знайти людину</label>
+            <input id="start-q" type="search" placeholder="Прізвище або ім’я" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+            <button type="submit" class="button">Шукати</button>
+          </form>
+        </div>
+        <nav class="zmist u-vstupi" aria-label="Зміст">
+          <a class="vstup-lnk" href="#pro" aria-current="location">Вступ</a>
+          <div role="tablist" aria-orientation="vertical" aria-label="Розділи опису">
+            <button type="button" role="tab" id="tab-search" aria-controls="search">Пошук</button>
+            <button type="button" role="tab" id="tab-charts" aria-controls="charts">Графіки</button>
+            <button type="button" role="tab" id="tab-notes" aria-controls="notes">Примітки</button>
+            <button type="button" role="tab" id="tab-about" aria-controls="about">Довідка</button>
+          </div>
+          <ol class="pidzmist"></ol>
+        </nav>
+      </div>
+    </aside>
+    <div class="sprava">
+      <figure class="arkush">
+        <div class="vikno">
+          <div class="kadr" style="--r:0.6376">
+            <img src="img/arkush-1672.webp" width="1358" height="2130" alt="Сторінка 3 опису 1672 року">
+            <button type="button" class="mitka" style="left:30.19%;top:2.25%;width:45.66%;height:6.43%" aria-pressed="false" aria-label="Наблизити: Bocsko Integra Possessio"></button>
+            <button type="button" class="mitka" style="left:7.73%;top:20.94%;width:69.96%;height:2.35%" aria-pressed="false" aria-label="Наблизити: Erdélyi Kozma: 2, 4, –, 3, –, 8"></button>
+            <button type="button" class="mitka" style="left:8.47%;top:51.64%;width:73.64%;height:2.44%" aria-pressed="false" aria-label="Наблизити: Michalo Csikállo: 6, –, 1, 3, 50, 7"></button>
+            <button type="button" class="mitka" style="left:1.84%;top:91.78%;width:78.79%;height:3.99%" aria-pressed="false" aria-label="Наблизити: 38: 65, 70, 4, 86, 50, 104, 71"></button>
+          </div>
+        </div>
+        <figcaption>
+          <div class="teksty" aria-live="polite">
+            <div class="rd on"><p>Перша сторінка списку: 38 господарів, їхні сини й худоба. Одні з них ще були в селі й 1684 року.</p></div>
+            <div class="rd"><p lang="la">Bocsko Integra Possessio</p><p>Бочко, усе село.</p></div>
+            <div class="rd"><p lang="la">Erdélyi Kozma: 2, 4, –, 3, –, 8</p><p>Козма Ерделі: 2 сини, 4 воли, 3 корови й 8 свиней.</p></div>
+            <div class="rd"><p lang="la">Michalo Csikállo: 6, –, 1, 3, 50, 7</p><p>Михайло Чикало: 6 синів, кінь, 3 корови, 50 овець і 7 свиней.</p></div>
+            <div class="rd"><p lang="la">38: 65, 70, 4, 86, 50, 104, 71</p><p>Підсумок писаря: 38 господарів, 65 синів, 70 волів, 4 коні, 86 корів, 50 овець, 104 свині, 71 вулик.</p></div>
+          </div>
+          <button type="button" class="button dali" data-start="Прочитати рядок" data-end="Уся сторінка">Прочитати рядок</button>
+        </figcaption>
+      </figure>
+      <div class="tilo" id="dokument">
     <p id="status" role="status">Завантаження…</p>
 
     <section id="search" role="tabpanel" aria-labelledby="tab-search" hidden>
+      <h2 class="vyd">Пошук</h2>
       <div class="find">
         <input id="q" type="search" placeholder="Прізвище або ім’я" aria-label="Пошук за прізвищем або іменем господаря чи сина"
           autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
@@ -49,12 +94,14 @@
     </section>
 
     <section id="charts" role="tabpanel" aria-labelledby="tab-charts" hidden>
+      <h2 class="vyd">Графіки</h2>
       <div class="scope"><p>Натисніть на стовпчик або рядок, щоб побачити ці господарства в пошуку.</p></div>
       <div id="tiles"></div>
       <div class="grid" id="grid"></div>
     </section>
 
     <section id="notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
+      <h2 class="vyd">Примітки</h2>
       <p class="lead">Текст за сторінками: курсивом оригінал, переважно угорською, поруч переклад. Сторінка 6 – повністю, сторінки 1 і 7 – лише уривки, бо їхніх сканів немає. Сторінки 3–5 – це таблиця, вона вся в «Пошуку». Натисніть на ім’я, щоб відкрити картку людини.</p>
       <div class="chips" id="jump"></div>
       <div id="notes-list"></div>
@@ -62,6 +109,7 @@
     </section>
 
     <section id="about" class="prose" role="tabpanel" aria-labelledby="tab-about" hidden>
+      <h2 class="vyd">Довідка</h2>
       <h2>Що це за опис</h2>
       <p>Це урбар: власник маєтку записував своїх селян, їхню худобу й повинності. Його складено 12 вересня 1672 року для князя і княгині Трансильванії. Дружин і дочок у ньому немає, а сини пораховані без імен, тож кількість жителів із нього не порахувати.</p>
       <h2>Який це Бичків</h2>
@@ -88,6 +136,8 @@
       <h2>Джерело</h2>
       <p>Угорський національний архів, E 156, a, fasc. 149, no. 019, сторінки 1–7: <a href="https://archives.hungaricana.hu/hu/urbarium/view/hu_mnl_ol_e156_a_fasc149_no019/?document=1&amp;pg=2" target="_blank" rel="noopener noreferrer">відкрити скан</a>.</p>
     </section>
+      </div>
+    </div>
   </main>
   <div id="tip" hidden></div>
 </body>

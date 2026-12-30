@@ -10,23 +10,58 @@
   <link rel="stylesheet" href="style.css">
   <script src="menyu.js" type="module"></script>
   <link rel="stylesheet" href="perepys.css">
+  <link rel="stylesheet" href="dokument.css">
+  <script src="dokument.js" type="module"></script>
 </head>
-<body class="census early">
+<body class="census early dok">
   <header class="bar">
     <a class="brand" href="./">Великий Бичків</a>
     <a class="button" href="./#dokumenty" data-menu>Меню</a>
   </header>
   <main>
-    <div class="intro">
-      <h1>Місцеві назви, 1864 рік</h1>
-      <p>Як називали урочища навколо Бичкова і звідки, за переказом, пішла назва села.</p>
-    </div>
-
-    <section class="latin prose">
-      <h2>Що це за документ</h2>
-      <p>1864 року угорський історик Фрідєш Пешті розіслав по всіх селах Угорщини сім запитань: як зветься село, чи мало воно інші назви, коли його вперше згадано, звідки прийшли люди, що означає назва і які є назви в околицях. Відповідали здебільшого сільські писарі. Відповідь із Бичкова коротка, і хто її писав, у виданні не вказано. Людей у ній не перелічено.</p>
-    </section>
-
+    <aside class="pro" id="pro" aria-label="Про документ">
+      <div class="pro-in">
+        <h1>Місцеві назви, 1864 рік</h1>
+        <div class="fold">
+          <p>Угорський історик Фрідєш Пешті розіслав по всіх селах Угорщини сім запитань: як зветься село, звідки прийшли люди, які назви є в околицях. Це коротка відповідь із Бичкова.</p>
+          <dl class="fakty">
+            <dt>Записано</dt><dd>назви урочищ, річок і частин села</dd>
+            <dt>Мова</dt><dd>угорська, поруч переклад</dd>
+            <dt>Немає</dt><dd>імен людей, церков і номерів хат</dd>
+            <dt>Оригінал</dt><dd>Бібліотека Сечені, Будапешт. Тут за <a href="https://mnhp.unideb.hu/kiadvanyok/pesty/pesty_maramaros.pdf#page=39" target="_blank" rel="noopener noreferrer">друкованою книгою</a></dd>
+          </dl>
+          <a class="button" href="#dokument" data-chytaty>Читати відповідь</a>
+        </div>
+        <nav class="zmist u-vstupi" aria-label="Зміст">
+          <a class="vstup-lnk" href="#pro" aria-current="location">Вступ</a>
+          <button type="button" class="zmist-knopka" aria-expanded="false"><b>Зміст</b><span></span></button>
+          <ol class="pidzmist"></ol>
+        </nav>
+      </div>
+    </aside>
+    <div class="sprava">
+      <figure class="arkush">
+        <div class="vikno">
+          <div class="kadr mapa-k" style="--r:1.4243">
+            <img src="img/mapa-1896.webp" width="1900" height="1334" alt="Околиці Бичкова на мапі 1896 року">
+            <button type="button" class="mitka" style="left:33.16%;top:2.10%;width:20.26%;height:6.30%" aria-pressed="false" aria-label="Наблизити: „Dubrova” (Tölgyes) erdő."></button>
+            <button type="button" class="mitka" style="left:82.37%;top:27.36%;width:17.63%;height:11.62%" aria-pressed="false" aria-label="Наблизити: „Pud Holyázin”"></button>
+            <button type="button" class="mitka" style="left:64.21%;top:0.00%;width:11.05%;height:16.12%" aria-pressed="false" aria-label="Наблизити: A Sopurka nevü patak…"></button>
+            <button type="button" class="mitka" style="left:47.11%;top:68.97%;width:15.26%;height:8.62%" aria-pressed="false" aria-label="Наблизити: …a bal parton az ú: n: handal"></button>
+          </div>
+        </div>
+        <figcaption>
+          <div class="teksty" aria-live="polite">
+            <div class="rd on"><p>Ті самі назви через тридцять років: мапа 1896 року.</p></div>
+            <div class="rd"><p lang="hu">„Dubrova” (Tölgyes) erdő.</p><p>Дуброва, дубовий ліс.</p></div>
+            <div class="rd"><p lang="hu">„Pud Holyázin”</p><p>Під Голязин. Пояснення писар не дав, але на мапі є гора Holyazer.</p></div>
+            <div class="rd"><p lang="hu">A Sopurka nevü patak…</p><p>Потік Шопурка відділяє Великий Бочко від Малого, але разом вони становлять одну громаду.</p></div>
+            <div class="rd"><p lang="hu">…a bal parton az ú: n: handal</p><p>На лівому березі так званий Гандаль, оселя найманих працівників казни.</p></div>
+          </div>
+          <button type="button" class="button dali" data-start="Роздивитися" data-end="Уся мапа">Роздивитися</button>
+        </figcaption>
+      </figure>
+      <div class="tilo" id="dokument">
     <section class="latin">
       <h2 class="sheet-no">Повний текст</h2>
       <div class="links"><a href="https://mnhp.unideb.hu/kiadvanyok/pesty/pesty_maramaros.pdf#page=39" target="_blank" rel="noopener noreferrer">Відкрити сторінку в книзі</a><span class="sub">Аркуші рукопису 42–43. Курсивом угорський оригінал, поруч переклад.</span></div>
@@ -74,6 +109,7 @@
     <section class="prose">
       <h2>Що варто знати</h2>
       <ul>
+        <li>На запитання Пешті відповідали здебільшого сільські писарі. Хто писав відповідь із Бичкова, у виданні не вказано.</li>
         <li>Церков, цвинтарів, вулиць і номерів хат у цій відповіді немає. Потоку теж не згадано.</li>
         <li>Походження назви від бочок – це здогад тодішнього писаря. <a href="https://www.mek.oszk.hu/13200/13208/13208.pdf#page=98" target="_blank" rel="noopener noreferrer">Словник назв сіл Мараморощини</a> вважає його народним поясненням, а саму назву виводить, імовірно, від імені людини. Перша згадка там – 1373 рік, Bochkou.</li>
         <li>Гандаль – це лівий берег, тепер румунське село Bocicoiu Mare.</li>
@@ -83,6 +119,8 @@
       <h2>Джерело</h2>
       <p>Рукопис зберігає Національна бібліотека Сечені в Будапешті: Fol. Hung. 1114/27. Скана рукопису у відкритому доступі не знайдено, тому посилання ведуть на друковане видання: Pesty Frigyes kéziratos helynévtára 1864. Máramaros vármegye. Підготували Lajos Mizser і Zsolt Sebestyén. Debrecen, 2023. <a href="https://mnhp.unideb.hu/kiadvanyok/pesty/pesty_maramaros.pdf#page=1" target="_blank" rel="noopener noreferrer">Уся книга, PDF</a>.</p>
     </section>
+      </div>
+    </div>
   </main>
 </body>
 </html>

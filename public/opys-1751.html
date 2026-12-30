@@ -10,23 +10,56 @@
   <link rel="stylesheet" href="style.css">
   <script src="menyu.js" type="module"></script>
   <link rel="stylesheet" href="perepys.css">
+  <link rel="stylesheet" href="dokument.css">
+  <script src="dokument.js" type="module"></script>
 </head>
-<body class="census early">
+<body class="census early dok">
   <header class="bar">
     <a class="brand" href="./">Великий Бичків</a>
     <a class="button" href="./#dokumenty" data-menu>Меню</a>
   </header>
   <main>
-    <div class="intro">
-      <h1>Церковний огляд, 1751 рік</h1>
-      <p>Три дерев’яні церкви, цвинтарі, чотири священники і монастир у Бичкові.</p>
-    </div>
-
-    <section class="latin prose">
-      <h2>Що це за документ</h2>
-      <p>1751 року за мукачівського єпископа Мануїла Ольшавського оглянули церкви Мараморощини. У кожному селі записували, хто священник і з чого він живе, скільки людей сповідається, чи є метрична книга, в якому стані церква, ікони, дзвони й цвинтар. Про Бичків є два записи: в одному зошиті описано церкви, в іншому монастир.</p>
-    </section>
-
+    <aside class="pro" id="pro" aria-label="Про документ">
+      <div class="pro-in">
+        <h1>Церковний огляд, 1751 рік</h1>
+        <div class="fold">
+          <p>За мукачівського єпископа Мануїла Ольшавського оглянули церкви Мараморощини. У кожному селі записували, хто священник, скільки людей сповідається, в якому стані церква, ікони, дзвони й цвинтар.</p>
+          <dl class="fakty">
+            <dt>Про що</dt><dd>три дерев’яні церкви та монастир у Бичкові</dd>
+            <dt>Мова</dt><dd>латина, поруч переклад</dd>
+            <dt>Немає</dt><dd>де саме стояли церкви</dd>
+            <dt>Оригінал</dt><dd>Державний архів Закарпатської області. Тут за <a href="skany/ohliad-1751.pdf" target="_blank" rel="noopener noreferrer">друкованою книгою</a></dd>
+          </dl>
+          <a class="button" href="#dokument" data-chytaty>Читати огляд</a>
+        </div>
+        <nav class="zmist u-vstupi" aria-label="Зміст">
+          <a class="vstup-lnk" href="#pro" aria-current="location">Вступ</a>
+          <button type="button" class="zmist-knopka" aria-expanded="false"><b>Зміст</b><span></span></button>
+          <ol class="pidzmist"></ol>
+        </nav>
+      </div>
+    </aside>
+    <div class="sprava">
+      <figure class="arkush">
+        <div class="vikno">
+          <div class="kadr mapa-k" style="--r:1.4243">
+            <img src="img/mapa-1782.webp" width="1900" height="1334" alt="Бичків на мапі 1782–1785 років">
+            <button type="button" class="mitka" style="left:43.95%;top:36.36%;width:4.47%;height:5.62%" aria-pressed="false" aria-label="Наблизити: Boczko"></button>
+            <button type="button" class="mitka" style="left:62.63%;top:47.23%;width:5.26%;height:6.37%" aria-pressed="false" aria-label="Наблизити: Boczko"></button>
+            <button type="button" class="mitka" style="left:52.63%;top:56.60%;width:5.00%;height:5.25%" aria-pressed="false" aria-label="Наблизити: Церква на лівому березі. Котра з них котра в огляді 1751 року, документ не каже."></button>
+          </div>
+        </div>
+        <figcaption>
+          <div class="teksty" aria-live="polite">
+            <div class="rd on"><p>Бичків через тридцять років після огляду: мапа 1782–1785 років. Червоним хрестом позначено церкви.</p></div>
+            <div class="rd"><p lang="de">Boczko</p><p>Церква на горбі, правий берег Тиси, на захід від Шопурки.</p></div>
+            <div class="rd"><p lang="de">Boczko</p><p>Церква на схід від Шопурки.</p></div>
+            <div class="rd"><p>Церква на лівому березі. Котра з них котра в огляді 1751 року, документ не каже.</p></div>
+          </div>
+          <button type="button" class="button dali" data-start="Роздивитися" data-end="Уся мапа">Роздивитися</button>
+        </figcaption>
+      </figure>
+      <div class="tilo" id="dokument">
     <section class="latin">
       <h2 class="sheet-no">Село і священники</h2>
       <div class="links"><a href="skany/ohliad-1751.pdf#page=1" target="_blank" rel="noopener noreferrer">Відкрити сторінку в книзі</a><span class="sub">Сторінка 408. Курсивом латинський оригінал, поруч переклад.</span></div>
@@ -122,6 +155,7 @@
     <section class="prose">
       <h2>Що варто знати</h2>
       <ul>
+        <li>Про Бичків є два записи: в одному зошиті описано церкви, в іншому монастир. Для кожної парафії записували і те, з чого живе священник та чи є метрична книга.</li>
         <li>Де стояли три церкви і монастир, у документі не сказано. Упорядники книги прив’язали запис про церкви до лівого берега (тепер Bocicoiu Mare), а монастир до Великого Бичкова. Тоді це було одне село, тож котра церква на якому березі, невідомо.</li>
         <li>Прізвища трьох священників є і в старіших описах села. В описі 1702 року перший господар – <a href="opys-1702?q=Ворокта">Матвій Ворокта</a> із сином Андрієм. Можливо, це майбутній священник Андрій, але доказу немає. Є там і <a href="opys-1702?q=Цикало">Чикали</a>, і <a href="opys-1702?q=Мельник">Мельники</a>.</li>
         <li>Священник Стась із запису про монастир – мабуть, той самий Остафій Чикало, а Андрій і Роман – Ворохта й Рапсато.</li>
@@ -132,6 +166,8 @@
       <h2>Джерело</h2>
       <p>Рукопис зберігає Державний архів Закарпатської області: фонд 151, опис 1, справи 1290 (церкви) і 839, аркуші 1–14 (монастир). Скана рукопису у відкритому доступі не знайдено, тому посилання ведуть на друковану книгу. Видання: Források a magyarországi görögkatolikus parókiák történetéhez. Olsavszky Mihály Mánuel munkácsi püspök 1750–1752. évi egyházlátogatásainak iratai. Упорядники Véghseő Tamás, Terdik Szilveszter та інші. Nyíregyháza, 2015. <a href="https://web.archive.org/web/2022id_/http://real.mtak.hu/39973/1/can_vis_munkacs_1750_1752_mta_repozitorium.pdf" target="_blank" rel="noopener noreferrer">Уся книга, PDF</a> (вебархів, відкривається повільно).</p>
     </section>
+      </div>
+    </div>
   </main>
 </body>
 </html>

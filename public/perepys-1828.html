@@ -10,27 +10,70 @@
   <link rel="stylesheet" href="style.css">
   <script src="menyu.js" type="module"></script>
   <link rel="stylesheet" href="perepys.css">
+  <link rel="stylesheet" href="dokument.css">
+  <script src="dokument.js" type="module"></script>
   <script src="perepys-1828.js" type="module"></script>
 </head>
-<body class="census early">
+<body class="census early dok">
   <header class="bar">
     <a class="brand" href="./">Великий Бичків</a>
     <a class="button" href="./#dokumenty" data-menu>Меню</a>
   </header>
   <main>
-    <div class="intro">
-      <h1>Перепис 1828 року</h1>
-      <p>Великий Бичків: 61 працівник державного маєтку і 20 господарів села. Решти сільського списку серед сканів архіву немає.</p>
-    </div>
-    <div class="tabs" role="tablist" aria-label="Розділи перепису">
-      <button type="button" role="tab" id="tab-search" aria-controls="search">Пошук</button>
-      <button type="button" role="tab" id="tab-charts" aria-controls="charts">Графіки</button>
-      <button type="button" role="tab" id="tab-notes" aria-controls="notes">Примітки</button>
-      <button type="button" role="tab" id="tab-about" aria-controls="about">Довідка</button>
-    </div>
+    <aside class="pro" id="pro" aria-label="Про документ">
+      <div class="pro-in">
+        <h1>Перепис 1828 року</h1>
+        <div class="fold">
+          <p>Загальнодержавний перепис, зроблений для податку. Списків два: працівники державного маєтку і господарі села. Більшої частини сільського списку серед сканів архіву немає.</p>
+          <dl class="fakty">
+            <dt>Коли</dt><dd>список маєтку закінчено 27 травня 1828 року</dd>
+            <dt>Записано</dt><dd>61 працівник маєтку і 20 господарів села</dd>
+            <dt>Немає</dt><dd>номерів 1–140 сільського списку, дітей і людей, старших за 60</dd>
+            <dt>Оригінал</dt><dd>Угорський національний архів, N&nbsp;26, №&nbsp;83</dd>
+          </dl>
+          <form class="start" role="search">
+            <label for="start-q">Знайти людину</label>
+            <input id="start-q" type="search" placeholder="Прізвище або ім’я" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+            <button type="submit" class="button">Шукати</button>
+          </form>
+        </div>
+        <nav class="zmist u-vstupi" aria-label="Зміст">
+          <a class="vstup-lnk" href="#pro" aria-current="location">Вступ</a>
+          <div role="tablist" aria-orientation="vertical" aria-label="Розділи перепису">
+            <button type="button" role="tab" id="tab-search" aria-controls="search">Пошук</button>
+            <button type="button" role="tab" id="tab-charts" aria-controls="charts">Графіки</button>
+            <button type="button" role="tab" id="tab-notes" aria-controls="notes">Примітки</button>
+            <button type="button" role="tab" id="tab-about" aria-controls="about">Довідка</button>
+          </div>
+          <ol class="pidzmist"></ol>
+        </nav>
+      </div>
+    </aside>
+    <div class="sprava">
+      <figure class="arkush">
+        <div class="vikno">
+          <div class="kadr mapa-k" style="--r:1.4243">
+            <img src="img/mapa-1840.webp" width="1900" height="1334" alt="План Великого Бичкова, близько 1840 року">
+            <button type="button" class="mitka" style="left:1.84%;top:5.25%;width:35.79%;height:31.86%" aria-pressed="false" aria-label="Наблизити: Kir. kamarai Nagy Bocsko helységének…"></button>
+            <button type="button" class="mitka" style="left:62.63%;top:10.49%;width:20.53%;height:41.23%" aria-pressed="false" aria-label="Наблизити: Nagy Bocsko"></button>
+            <button type="button" class="mitka" style="left:64.21%;top:50.97%;width:35.79%;height:27.36%" aria-pressed="false" aria-label="Наблизити: Handal"></button>
+          </div>
+        </div>
+        <figcaption>
+          <div class="teksty" aria-live="polite">
+            <div class="rd on"><p>Казенне село трохи пізніше: план, намальований близько 1840 року.</p></div>
+            <div class="rd"><p lang="hu">Kir. kamarai Nagy Bocsko helységének…</p><p>План королівського казенного села Великий Бичків і пристаней, де вантажили сіль.</p></div>
+            <div class="rd"><p lang="hu">Nagy Bocsko</p><p>Великий Бичків. Садиби на плані рожеві.</p></div>
+            <div class="rd"><p lang="hu">Handal</p><p>Гандаль за Тисою. За описом 1864 року, тут була оселя найманих працівників казни.</p></div>
+          </div>
+          <button type="button" class="button dali" data-start="Роздивитися" data-end="Уся мапа">Роздивитися</button>
+        </figcaption>
+      </figure>
+      <div class="tilo" id="dokument">
     <p id="status" role="status">Завантаження…</p>
 
     <section id="search" role="tabpanel" aria-labelledby="tab-search" hidden>
+      <h2 class="vyd">Пошук</h2>
       <div class="find">
         <input id="q" type="search" placeholder="Прізвище або ім’я" aria-label="Пошук за прізвищем або іменем"
           autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
@@ -51,18 +94,21 @@
     </section>
 
     <section id="charts" role="tabpanel" aria-labelledby="tab-charts" hidden>
+      <h2 class="vyd">Графіки</h2>
       <div class="scope"><p>Натисніть на стовпчик або рядок, щоб побачити ці господарства в пошуку.</p></div>
       <div id="tiles"></div>
       <div class="grid" id="grid"></div>
     </section>
 
     <section id="notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
+      <h2 class="vyd">Примітки</h2>
       <p class="lead">Що писарі записали про людей маєтку. Курсивом латинський оригінал, поруч переклад. Примітка про кожного працівника є в його картці.</p>
       <div id="notes-list"></div>
       <p class="lead">Латину прочитано зі сканів, скорочення розкрито, а знак [?] стоїть там, де прочитання непевне.</p>
     </section>
 
     <section id="about" class="prose" role="tabpanel" aria-labelledby="tab-about" hidden>
+      <h2 class="vyd">Довідка</h2>
       <h2>Що це за перепис</h2>
       <p>Загальнодержавний перепис Угорського королівства, зроблений для податку. Поіменно записано лише голів господарств. Для кожного вказано, скільки в ньому людей віком від 18 до 60 років і скільки з них дорослих синів та дочок. Діти й старші за 60 не враховані, тож кількість жителів із цих списків не порахувати.</p>
       <h2>Чому списків два</h2>
@@ -100,6 +146,8 @@
       <h2>Джерела</h2>
       <p>Угорський національний архів, N 26, комітат Мараморош, № 83: <a id="a-s" target="_blank" rel="noopener noreferrer">аркуш села</a>, <a id="a-m" target="_blank" rel="noopener noreferrer">обкладинка реєстру маєтку</a>. Скани окремих аркушів є в картках.</p>
     </section>
+      </div>
+    </div>
   </main>
   <div id="tip" hidden></div>
 </body>
