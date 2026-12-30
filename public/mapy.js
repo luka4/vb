@@ -151,7 +151,7 @@ function about(l) {
   links.className = 'links';
   return el('div', { className: 'about' },
     el('p', { textContent: l.about }),
-    el('p', { className: 'meta', textContent: `Назва на мапі: ${l.name}. Масштаб ${l.scale}. Може бути зсунута відносно сучасної: ${l.accuracy}.` }),
+    el('p', { className: 'meta', textContent: `Назва на мапі: ${l.name}. ${l.scale ? `Масштаб ${l.scale}. ` : ''}Може бути зсунута відносно сучасної: ${l.accuracy}.` }),
     links);
 }
 
@@ -159,7 +159,7 @@ const items = new Map();
 for (const l of layers) {
   const btn = el('button', { type: 'button' },
     el('span', { className: 'year', textContent: l.year }), el('span', { textContent: l.title }),
-    el('span', { className: 'scale', textContent: scaleText(l.scale) }));
+    el('span', { className: 'scale', textContent: l.scale ? scaleText(l.scale) : 'Масштаб не визначено' }));
   btn.onclick = () => { state.id = l.id; draw(); };
   const li = el('li', {}, btn);
   items.set(l.id, { li, btn, l });

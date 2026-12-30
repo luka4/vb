@@ -85,8 +85,11 @@ def build_layer(layer):
     for p in layer["parts"]:
         img = load(p["path"])
         g, crop, box = part_georef(p, img)
-        parts.append((img, g, crop, box, bool(p.get("geotiff")), bounds_of(g, img, crop, box)))
-    B = [p[5] for p in parts]
+        alpha = None
+        if p.get("alpha"):  # прозорі поля вже накладеної мапи
+            alpha = np.repeat(np.asarray(Image.open(p["path"]).convert("RGBA"))[..., 3:], 3, 2)
+        parts.append((img, g, crop, box, bool(p.get("geotiff")), alpha, bounds_of(g, img, crop, box)))
+    B = [p[6] for p in parts]
     full = (min(b[0] for b in B), min(b[1] for b in B), max(b[2] for b in B), max(b[3] for b in B))
     count = 0
 
@@ -94,10 +97,12 @@ def build_layer(layer):
         s = 2 * WORLD / 2 ** z
         x0, y1 = -WORLD + x * s, WORLD - y * s
         acc = np.zeros((T, T, 4), np.uint8)
-        for img, g, crop, box, white, _ in parts:
+        for img, g, crop, box, white, alpha, _ in parts:
             a = g.render(img, x0, y1 - s, x0 + s, y1, T, T, crop)
             if white:  # порожні кути повернутого GeoTIFF чисто білі
                 a[(a[..., :3] >= 253).all(-1)] = 0
+            if alpha is not None:
+                a[g.render(alpha, x0, y1 - s, x0 + s, y1, T, T, crop)[..., 0] < 250] = 0
             if box:
                 (bx0, bx1), (by0, by1) = merc([box[0], box[2]], [box[1], box[3]])
                 xs = x0 + (np.arange(T) + .5) * s / T
