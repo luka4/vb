@@ -146,7 +146,7 @@ function scaleText(scale) {
 
 function about(l) {
   const links = el('p');
-  if (l.scan) links.append(link(`arkush?id=${l.scan}`, 'Уся мапа з підписами'));
+  if (l.scan) links.append(link(`arkush?id=${l.scan}`, l.scan_text ?? 'Уся мапа з підписами'));
   links.append(link(l.url, `Джерело: ${l.source}`));
   links.className = 'links';
   return el('div', { className: 'about' },
