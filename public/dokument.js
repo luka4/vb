@@ -17,34 +17,36 @@ const kind = performance.getEntriesByType('navigation')[0]?.type;
 if (location.search && kind !== 'reload' && kind !== 'back_forward') scrollTo({ top: scrollY + tilo.getBoundingClientRect().top, behavior: 'instant' });
 
 /* ---------- Аркуш: позначені рядки ---------- */
-const kadr = $('.kadr', arkush), mitky = $$('.mitka', arkush), teksty = $$('.rd', arkush), dali = $('.dali', arkush);
-let now = 0;
-function zoom() {
-  const m = mitky[now - 1];
-  if (!m) { kadr.style.transform = ''; return; }
-  const W = arkush.clientWidth, H = arkush.clientHeight - $('figcaption', arkush).offsetHeight * (innerWidth < 960 ? 0 : 1);
-  const area = innerWidth < 960 ? $('.vikno', arkush).clientHeight : H;
-  const [x, y, w, h] = [m.offsetLeft, m.offsetTop, m.offsetWidth, m.offsetHeight];
-  const s = Math.max(1, Math.min(W * .92 / w, area * .7 / h, 2.6));
-  const L = kadr.offsetLeft, T = kadr.offsetTop;
-  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
-  const tx = clamp(W / 2 - (x + w / 2) * s - L, W - kadr.offsetWidth * s - L, -L);
-  const ty = clamp(area / 2 - (y + h / 2) * s - T, area - kadr.offsetHeight * s - T, -T);
-  kadr.style.transform = `translate(${tx}px, ${ty}px) scale(${s})`;
+if (arkush) {
+  const kadr = $('.kadr', arkush), mitky = $$('.mitka', arkush), teksty = $$('.rd', arkush), dali = $('.dali', arkush);
+  let now = 0;
+  const zoom = () => {
+    const m = mitky[now - 1];
+    if (!m) { kadr.style.transform = ''; return; }
+    const W = arkush.clientWidth, H = arkush.clientHeight - $('figcaption', arkush).offsetHeight * (innerWidth < 960 ? 0 : 1);
+    const area = innerWidth < 960 ? $('.vikno', arkush).clientHeight : H;
+    const [x, y, w, h] = [m.offsetLeft, m.offsetTop, m.offsetWidth, m.offsetHeight];
+    const s = Math.max(1, Math.min(W * .92 / w, area * .7 / h, 2.6));
+    const L = kadr.offsetLeft, T = kadr.offsetTop;
+    const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+    const tx = clamp(W / 2 - (x + w / 2) * s - L, W - kadr.offsetWidth * s - L, -L);
+    const ty = clamp(area / 2 - (y + h / 2) * s - T, area - kadr.offsetHeight * s - T, -T);
+    kadr.style.transform = `translate(${tx}px, ${ty}px) scale(${s})`;
+  };
+  const read = (i) => {
+    now = i;
+    arkush.classList.toggle('blyzko', i > 0);
+    mitky.forEach((m, k) => m.setAttribute('aria-pressed', k === i - 1));
+    teksty.forEach((t, k) => t.classList.toggle('on', k === i));
+    dali.textContent = i === 0 ? dali.dataset.start : i < mitky.length ? 'Далі' : dali.dataset.end;
+    zoom();
+  };
+  mitky.forEach((m, k) => { m.onclick = () => read(now === k + 1 ? 0 : k + 1); });
+  dali.onclick = () => read((now + 1) % (mitky.length + 1));
+  arkush.addEventListener('keydown', (e) => { if (e.key === 'Escape' && now) read(0); });
+  new ResizeObserver(zoom).observe(arkush);
+  read(0);
 }
-function read(i) {
-  now = i;
-  arkush.classList.toggle('blyzko', i > 0);
-  mitky.forEach((m, k) => m.setAttribute('aria-pressed', k === i - 1));
-  teksty.forEach((t, k) => t.classList.toggle('on', k === i));
-  dali.textContent = i === 0 ? dali.dataset.start : i < mitky.length ? 'Далі' : dali.dataset.end;
-  zoom();
-}
-mitky.forEach((m, k) => { m.onclick = () => read(now === k + 1 ? 0 : k + 1); });
-dali.onclick = () => read((now + 1) % (mitky.length + 1));
-arkush.addEventListener('keydown', (e) => { if (e.key === 'Escape' && now) read(0); });
-new ResizeObserver(zoom).observe(arkush);
-read(0);
 
 /* ---------- Зміст, що стежить за читанням ---------- */
 const sub = $('.pidzmist', zmist), button = $('.zmist-knopka', zmist);
@@ -82,9 +84,10 @@ function outline() {
 }
 function spy() {
   const { top } = tilo.getBoundingClientRect();
-  const reading = top < innerHeight * .5;
+  // Без аркуша документ стоїть поруч зі вступом, тож читання починається з прокручування
+  const reading = arkush || innerWidth < 960 ? top < innerHeight * .5 : top <= 0;
   document.body.classList.toggle('chytaie', reading);
-  arkush.inert = top <= 0;
+  if (arkush) arkush.inert = top <= 0;
   zmist.classList.toggle('u-vstupi', !reading);
   if (reading) $('.vstup-lnk').removeAttribute('aria-current'); else $('.vstup-lnk').setAttribute('aria-current', 'location');
   if (spots.length && !spots[0][0].isConnected) return outline();
