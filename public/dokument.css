@@ -70,6 +70,7 @@
 .foto img { display: block; width: 100%; height: auto; }
 .foto figcaption { margin-top: .5rem; font-size: .9rem; line-height: 1.4; color: var(--muted); }
 .tilo .prose .links + p { margin-top: .7rem; }
+.tilo > .prose:has(> .links:last-child) + .prose { margin-top: 2.4rem; }
 @media (min-width: 600px) and (max-width: 1179px) {
   .z-foto .foto { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 1.3rem; align-items: end; }
 }
