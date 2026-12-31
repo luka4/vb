@@ -154,7 +154,8 @@ html:has(.menu[open]) { overflow: hidden; }
   .pager #full { width: 6rem; white-space: normal; }
 }
 @media (max-width: 340px) {
-  .pager #full { width: 4.6rem; }
+  .stage .pager button { font-size: 1rem; }
+  .stage .pager #full { width: 4.4rem; font-size: .85rem; }
   .pager #full svg { display: none; }
 }
 @media (max-width: 760px) {
