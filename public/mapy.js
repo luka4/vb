@@ -63,12 +63,12 @@ function oldMap(l, p) {
   });
 }
 
-// Стрілка підписана роком мапи, до якої веде. З крайньої мапи далі йти нікуди, тож стрілки там немає
+// Стрілка підписана роком мапи, до якої веде, лише чотири цифри: «1766–1768» -> «1766». З крайньої мапи далі йти нікуди, тож стрілки там немає
 function arrow(id, name, l) {
   const btn = $(id);
   const focused = document.activeElement === btn;
   btn.disabled = !l;
-  btn.querySelector('span').textContent = l?.year ?? '';
+  btn.querySelector('span').textContent = l?.year.match(/\d{4}/)[0] ?? '';
   btn.setAttribute('aria-label', l ? `${name}: ${l.year}` : name);
   if (focused && !l) $(id === 'older' ? 'newer' : 'older').focus();
 }
@@ -229,4 +229,4 @@ for (const s of scans) {
 }
 
 draw();
-if (!hId) notice('Тягніть червоний кружок ліворуч або праворуч.');
+if (!hId) notice('Тягніть червоний кружок');

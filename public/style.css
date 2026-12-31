@@ -42,28 +42,34 @@ html:has(.menu[open]) { overflow: hidden; }
 .viewer { --m: 1rem; }
 .viewer { display: flex; flex-direction: column; height: 100dvh; }
 .viewer main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
-/* Мапа згори, не більше 40% екрана, під нею роки й опис */
-.stage { flex: none; display: flex; flex-direction: column; background: var(--paper); }
-.stage .mapbox { flex: none; height: 40dvh; }
-.stage.full { position: fixed; inset: 0; z-index: 2000; width: auto; }
-.stage.full .mapbox { flex: 1; height: auto; }
-.pager { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); border-bottom: 1px solid var(--line); }
-.pager button { display: flex; align-items: center; gap: .5rem; min-height: 3.2rem; padding: .3rem 1rem; border: 0; background: none; color: var(--ink); font: 700 1.3rem/1.05 var(--display); text-align: left; cursor: pointer; }
-.pager button:hover { background: var(--luh); }
-.pager button:focus-visible { outline-offset: -3px; }
+/* Мапа згори, приблизно третина екрана, під нею опис. Стрілки з роками лежать на самій мапі */
+.mapbox.stage { flex: none; height: max(32dvh, min(40dvh, 13rem)); --pager: 3.2rem; }
+.mapbox.stage.full { position: fixed; inset: 0; z-index: 2000; height: auto; }
+.pager { position: absolute; inset: auto 10px .5rem; z-index: 950; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); column-gap: .4rem; align-items: center; pointer-events: none; }
+.pager button { display: flex; align-items: center; gap: .35rem; min-height: 2.4rem; padding: 0 .7rem; border: 0; background: #fff; color: var(--ink); box-shadow: 0 1px 5px rgb(0 0 0 / .45); font: 700 1.25rem/1 var(--display); white-space: nowrap; cursor: pointer; pointer-events: auto; }
 .pager button:disabled { visibility: hidden; }
-.pager #newer { justify-content: flex-end; text-align: right; }
-.pager #full { border: solid var(--line); border-width: 0 1px; font: 600 1rem/1.2 var(--sans); white-space: nowrap; }
-.pager svg { flex: none; width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2; }
+.pager #older { justify-self: start; }
+.pager #newer { justify-self: end; }
+.pager #full { background: var(--roof); color: #fff; font: 600 1rem/1 var(--sans); }
+/* Лише для миші: на дотик колір лишався б після натискання */
+@media (hover: hover) {
+  .pager button:hover { background: var(--luh); }
+  .pager #full:hover { background: #962238; }
+}
+.pager svg { flex: none; width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 2.4; }
 .stage:not(.full) .in, .stage.full .out { display: none; }
+.stage .leaflet-bottom { bottom: var(--pager); }
+.stage .leaflet-bottom .leaflet-control { margin-bottom: 0; }
+.stage .leaflet-bar a { width: 42px; height: 42px; line-height: 40px; }
+.stage .notice { bottom: calc(var(--pager) + .2rem); padding: .4rem .8rem; }
 .panel { container-type: inline-size; flex: 1; min-height: 0; overflow-y: auto; }
-.tools { display: grid; gap: .3rem; padding: .5rem 1rem; border-bottom: 1px solid var(--line); }
-.tools label { display: flex; align-items: center; gap: .5rem; min-height: 2.5rem; cursor: pointer; white-space: nowrap; }
-.tools input[type=range] { flex: 1; min-width: 0; margin: 0; height: 2.5rem; accent-color: var(--roof); cursor: pointer; }
+.tools { display: grid; gap: .2rem; padding: .3rem 1rem; border-bottom: 1px solid var(--line); }
+.tools label { display: flex; align-items: center; gap: .5rem; min-height: 2.25rem; cursor: pointer; white-space: nowrap; }
+.tools input[type=range] { flex: 1; min-width: 0; margin: 0; height: 2.25rem; accent-color: var(--roof); cursor: pointer; }
 .tools input[type=checkbox] { accent-color: var(--roof); width: 1.3rem; height: 1.3rem; margin: 0; flex: none; }
-.tools select { flex: 1; min-width: 0; width: 0; height: 2.5rem; font: inherit; padding: 0 .3rem; border: 1px solid var(--edge); border-radius: 0; background: #fff; color: inherit; text-overflow: ellipsis; }
+.tools select { flex: 1; min-width: 0; width: 0; height: 2.25rem; font: inherit; padding: 0 .3rem; border: 1px solid var(--edge); border-radius: 0; background: #fff; color: inherit; text-overflow: ellipsis; }
 .with { display: flex; align-items: center; gap: .6rem; min-width: 0; }
-.tools button { flex: none; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0; border: 1px solid var(--edge); border-radius: 0; background: #fff; color: var(--ink); cursor: pointer; }
+.tools button { flex: none; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; padding: 0; border: 1px solid var(--edge); border-radius: 0; background: #fff; color: var(--ink); cursor: pointer; }
 .tools button:hover:enabled, .tools button[aria-expanded=true] { background: var(--luh); }
 .tools button:disabled { color: var(--edge); background: none; border-color: var(--line); cursor: default; }
 .tools svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2; }
@@ -76,10 +82,10 @@ html:has(.menu[open]) { overflow: hidden; }
 .panel details { border-bottom: 1px solid var(--line); }
 .panel details > :not(summary) { margin: 0 1rem .8rem; }
 .scans, .signs { list-style: none; margin: 0; padding: 0; }
-.about { padding: 1rem 1rem .8rem; border-bottom: 1px solid var(--line); }
-.about h1 { margin: 0; font: 800 2.8rem/1 var(--display); letter-spacing: -.02em; font-variant-numeric: lining-nums; }
+.about { padding: .7rem 1rem .8rem; border-bottom: 1px solid var(--line); }
+.about h1 { margin: 0; font: 800 2.2rem/1 var(--display); letter-spacing: -.02em; font-variant-numeric: lining-nums; }
 .about p { max-width: 40rem; margin: 0 0 .8rem; }
-.about .title { margin: .3rem 0 .8rem; font: 700 1.3rem/1.25 var(--display); }
+.about .title { margin: .2rem 0 .5rem; font: 700 1.2rem/1.25 var(--display); }
 .about dl { display: grid; grid-template-columns: auto 1fr; gap: .25rem .9rem; margin: 0 0 .5rem; font-size: .95rem; }
 .about dt { color: var(--muted); }
 .about dd { margin: 0; }
@@ -106,11 +112,11 @@ html:has(.menu[open]) { overflow: hidden; }
 .leaflet-container .leaflet-popup-content { font-size: 1rem; line-height: 1.4; margin: .8rem 2.4rem .8rem 1rem; }
 .leaflet-container a.leaflet-popup-close-button { width: 40px; height: 40px; font: 26px/40px var(--sans); color: var(--ink); }
 /* Рік мапи в кутку, кнопки + і − під ним */
-.stage .leaflet-top.leaflet-left { top: 2.6rem; }
+.stage .leaflet-top.leaflet-left { top: 2.3rem; }
 #swipe { position: absolute; top: 0; bottom: 0; width: 56px; margin-left: -28px; z-index: 900; cursor: ew-resize; touch-action: none; }
 #swipe::before { content: ""; position: absolute; left: 26px; top: 0; bottom: 0; width: 4px; background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .45); }
-#swipe::after { content: "◂ ▸"; position: absolute; top: 50%; left: 0; width: 56px; height: 56px; margin-top: -28px; border-radius: 50%; background: var(--roof); color: #fff; font: 20px/56px var(--sans); text-align: center; box-shadow: 0 0 0 2px #fff; }
-.tag { position: absolute; top: 10px; z-index: 850; background: var(--ink); color: #fff; padding: .25rem .7rem; border-radius: 0; font-weight: 600; pointer-events: none; white-space: nowrap; }
+#swipe::after { content: "◂ ▸"; position: absolute; top: 42%; left: 0; width: 56px; height: 56px; margin-top: -28px; border-radius: 50%; background: var(--roof); color: #fff; font: 20px/56px var(--sans); text-align: center; box-shadow: 0 0 0 2px #fff; }
+.tag { position: absolute; top: 10px; z-index: 850; background: var(--ink); color: #fff; padding: .1rem .6rem; border-radius: 0; font-weight: 600; pointer-events: none; white-space: nowrap; }
 #tagA { left: 10px; }
 #tagB { right: 10px; }
 [hidden] { display: none !important; }
@@ -135,28 +141,22 @@ html:has(.menu[open]) { overflow: hidden; }
   .tools .with label, .tools select { font-size: .92rem; }
   .tools select { padding: 0 .1rem; }
 }
-/* Телефон лежачи: 40% ширини, бо 40% висоти замало навіть для кнопок */
+/* Телефон лежачи: мапа ліворуч, бо третини висоти замало навіть для кнопок */
 @media (max-height: 480px) and (orientation: landscape) {
   .viewer main { flex-direction: row; }
-  .stage { width: 40vw; }
-  .stage .mapbox { flex: 1; height: auto; }
-  .stage:not(.full) #full span { display: none; }
+  .mapbox.stage:not(.full) { width: 40vw; height: auto; }
 }
-@media (max-width: 480px) {
-  .notice { bottom: 1.7rem; padding: .4rem .7rem; font-size: .9rem; line-height: 1.3; }
-}
-/* Довгі підписи («1766, відновлена») мають стати поруч із кнопкою */
+/* Вузький екран: джерело мапи займає весь рядок, масштабу поруч місця немає */
 @media (max-width: 480px), (max-height: 480px) and (orientation: landscape) {
-  .stage .pager button { gap: .3rem; padding: .3rem .5rem; font-size: 1.12rem; }
-  .stage .pager #full { font-size: .9rem; }
+  .stage:not(.full) .leaflet-control-scale { display: none; }
+  .stage.full .leaflet-bottom.leaflet-left { bottom: calc(var(--pager) + 2.2rem); }
+  .stage .leaflet-bottom.leaflet-right { max-width: 100%; }
+  .stage .leaflet-control-attribution { font-size: .68rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pager #full { font-size: .95rem; }
 }
-@media (max-width: 360px) {
-  .pager #full { width: 6rem; white-space: normal; }
-}
-@media (max-width: 340px) {
-  .stage .pager button { font-size: 1rem; }
-  .stage .pager #full { width: 4.4rem; font-size: .85rem; }
-  .pager #full svg { display: none; }
+@media (max-width: 370px), (max-height: 480px) and (orientation: landscape) {
+  .pager button { gap: .15rem; padding: 0 .4rem; font-size: 1.15rem; }
+  .pager #full { gap: .3rem; font-size: .88rem; }
 }
 @media (max-width: 760px) {
   .sheet { justify-content: space-between; }
