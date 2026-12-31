@@ -26,14 +26,6 @@ const other = () => (!state.compare ? null : state.other === state.id ? MODERN :
 
 const map = L.map('map', { minZoom: 10, maxZoom: 18, zoomControl: false });
 L.control.zoom({ zoomInTitle: 'Наблизити', zoomOutTitle: 'Віддалити' }).addTo(map);
-const home = L.control({ position: 'topleft' });
-home.onAdd = () => {
-  const btn = el('button', { type: 'button', className: 'home-view', textContent: 'До Бичкова' });
-  btn.onclick = goHome;
-  L.DomEvent.disableClickPropagation(btn);
-  return btn;
-};
-home.addTo(map);
 L.Control.Scale.include({
   _updateMetric(max) {
     const m = this._getRoundNum(max);
@@ -45,9 +37,8 @@ map.attributionControl.setPrefix(false);
 map.on('popupopen', (e) => e.popup.getElement().querySelector('.leaflet-popup-close-button')?.setAttribute('aria-label', 'Закрити'));
 const okView = [hz, hLat, hLng].every((v) => v && Number.isFinite(+v));
 // На широкому екрані ближче, щоб найстаріша мапа, яка охоплює лише село, заповнила його
-function goHome() { map.setView(HOME, map.getSize().x > 760 ? 15 : 14); }
 if (okView) map.setView([+hLat, +hLng], +hz);
-else goHome();
+else map.setView(HOME, map.getSize().x > 760 ? 15 : 14);
 
 // Порядок знизу вгору: сучасна мапа, стара (A), права половина (B: сучасна підкладка + друга стара)
 const pane = (name, z) => Object.assign(map.createPane(name), {}).style.zIndex = z;
@@ -72,6 +63,16 @@ function oldMap(l, p) {
   });
 }
 
+// Стрілка підписана роком мапи, до якої веде. З крайньої мапи далі йти нікуди, тож стрілки там немає
+function arrow(id, name, l) {
+  const btn = $(id);
+  const focused = document.activeElement === btn;
+  btn.disabled = !l;
+  btn.querySelector('span').textContent = l?.year ?? '';
+  btn.setAttribute('aria-label', l ? `${name}: ${l.year}` : name);
+  if (focused && !l) $(id === 'older' ? 'newer' : 'older').focus();
+}
+
 let a = null;
 let b = [];
 let shown = null;
@@ -90,10 +91,9 @@ function draw() {
   $('swipe').hidden = $('tagB').hidden = !with_;
   $('tagA').textContent = l.year;
   $('tagB').textContent = with_ === MODERN ? 'Сучасна' : byId.get(with_)?.year ?? '';
-  $('older').disabled = l === layers[0];
-  $('newer').disabled = l === layers.at(-1);
-  $('years').value = layers.indexOf(l);
-  $('years').setAttribute('aria-valuetext', `${l.year}: ${l.title}`);
+  const i = layers.indexOf(l);
+  arrow('older', 'Старіша мапа', layers[i - 1]);
+  arrow('newer', 'Новіша мапа', layers[i + 1]);
   for (const o of $('other').options) o.disabled = o.value === l.id;
   $('other').value = with_ ?? (state.other === l.id ? MODERN : state.other);
   if (shown !== l) {
@@ -176,16 +176,26 @@ function about(l) {
   ];
 }
 
-const go = (i) => {
-  state.id = layers[i].id;
-  draw();
-};
-const step = (d) => go(layers.indexOf(byId.get(state.id)) + d);
+const step = (d) => { state.id = layers[layers.indexOf(byId.get(state.id)) + d].id; draw(); };
 $('older').onclick = () => step(-1);
 $('newer').onclick = () => step(1);
-$('years').max = layers.length - 1;
-$('years').style.setProperty('--n', layers.length - 1);
-$('years').oninput = () => go(+$('years').value);
+
+// Весь екран: мапа накриває сторінку, а де браузер уміє (не на iPhone), ховає і його панелі
+const stage = $('stage');
+function full(on) {
+  stage.classList.toggle('full', on);
+  document.querySelector('.bar').inert = $('panel').inert = on;
+  $('full').querySelector('span').textContent = on ? 'Згорнути' : 'На весь екран';
+}
+$('full').onclick = () => {
+  const on = !stage.classList.contains('full');
+  full(on);
+  if (on) stage.requestFullscreen?.().catch(() => {});
+  else if (document.fullscreenElement) document.exitFullscreen();
+};
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) full(false); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && !document.fullscreenElement) full(false); });
+new ResizeObserver(() => map.invalidateSize({ animate: false })).observe($('map'));
 
 $('other').append(el('option', { value: MODERN, textContent: 'Сучасна' }),
   ...layers.toReversed().map((l) => el('option', { value: l.id, textContent: `${l.year}: ${l.title}` })));

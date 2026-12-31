@@ -41,26 +41,34 @@ html:has(.menu[open]) { overflow: hidden; }
 /* Мапи */
 .viewer { --m: 1rem; }
 .viewer { display: flex; flex-direction: column; height: 100dvh; }
-.viewer main { flex: 1; min-height: 0; display: grid; grid-template-columns: clamp(17.5rem, 34vw, 23rem) minmax(0, 1fr); }
-.panel { container-type: inline-size; overflow-y: auto; border-right: 1px solid var(--line); }
-.tools { position: sticky; top: 0; z-index: 2; display: grid; gap: .3rem; padding: .5rem 1rem; background: var(--paper); border-bottom: 1px solid var(--line); }
+.viewer main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+/* Мапа згори, не більше 40% екрана, під нею роки й опис */
+.stage { flex: none; display: flex; flex-direction: column; background: var(--paper); }
+.stage .mapbox { flex: none; height: 40dvh; }
+.stage.full { position: fixed; inset: 0; z-index: 2000; width: auto; }
+.stage.full .mapbox { flex: 1; height: auto; }
+.pager { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); border-bottom: 1px solid var(--line); }
+.pager button { display: flex; align-items: center; gap: .5rem; min-height: 3.2rem; padding: .3rem 1rem; border: 0; background: none; color: var(--ink); font: 700 1.3rem/1.05 var(--display); text-align: left; cursor: pointer; }
+.pager button:hover { background: var(--luh); }
+.pager button:focus-visible { outline-offset: -3px; }
+.pager button:disabled { visibility: hidden; }
+.pager #newer { justify-content: flex-end; text-align: right; }
+.pager #full { border: solid var(--line); border-width: 0 1px; font: 600 1rem/1.2 var(--sans); white-space: nowrap; }
+.pager svg { flex: none; width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2; }
+.stage:not(.full) .in, .stage.full .out { display: none; }
+.panel { container-type: inline-size; flex: 1; min-height: 0; overflow-y: auto; }
+.tools { display: grid; gap: .3rem; padding: .5rem 1rem; border-bottom: 1px solid var(--line); }
 .tools label { display: flex; align-items: center; gap: .5rem; min-height: 2.5rem; cursor: pointer; white-space: nowrap; }
 .tools input[type=range] { flex: 1; min-width: 0; margin: 0; height: 2.5rem; accent-color: var(--roof); cursor: pointer; }
 .tools input[type=checkbox] { accent-color: var(--roof); width: 1.3rem; height: 1.3rem; margin: 0; flex: none; }
 .tools select { flex: 1; min-width: 0; width: 0; height: 2.5rem; font: inherit; padding: 0 .3rem; border: 1px solid var(--edge); border-radius: 0; background: #fff; color: inherit; text-overflow: ellipsis; }
-.step, .with { display: flex; align-items: center; gap: .6rem; min-width: 0; }
+.with { display: flex; align-items: center; gap: .6rem; min-width: 0; }
 .tools button { flex: none; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0; border: 1px solid var(--edge); border-radius: 0; background: #fff; color: var(--ink); cursor: pointer; }
 .tools button:hover:enabled, .tools button[aria-expanded=true] { background: var(--luh); }
 .tools button:disabled { color: var(--edge); background: none; border-color: var(--line); cursor: default; }
 .tools svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2; }
 .tools svg .half { fill: currentColor; stroke: none; }
-/* Смуга років: одна поділка – одна мапа */
-.tools #years { appearance: none; -webkit-appearance: none; background: linear-gradient(var(--edge), var(--edge)) center / calc(100% - 18px) 2px no-repeat, repeating-linear-gradient(90deg, var(--edge) 0 2px, transparent 2px calc((100% - 2px) / var(--n, 16))) center / calc(100% - 18px) 12px no-repeat; }
-#years::-webkit-slider-runnable-track { height: 28px; }
-#years::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 28px; border: 0; border-radius: 0; background: var(--roof); box-shadow: 0 0 0 2px var(--paper); }
-#years::-moz-range-thumb { width: 20px; height: 28px; border: 0; border-radius: 0; background: var(--roof); box-shadow: 0 0 0 2px var(--paper); }
-.home-view, .notice button { font: 600 .95rem/1.2 var(--sans); min-height: 2.6rem; padding: 0 .7rem; border: 1px solid var(--edge); border-radius: 0; background: #fff; color: var(--ink); cursor: pointer; }
-.home-view:hover { background: var(--tint); }
+.notice button { font: 600 .95rem/1.2 var(--sans); min-height: 2.6rem; padding: 0 .7rem; border: 1px solid var(--edge); border-radius: 0; background: #fff; color: var(--ink); cursor: pointer; }
 .panel summary { font: 700 1.1rem/1.3 var(--display); }
 .panel summary { padding: .9rem 1rem; cursor: pointer; }
 .panel summary:hover { background: var(--tint); }
@@ -97,12 +105,13 @@ html:has(.menu[open]) { overflow: hidden; }
 .leaflet-container .leaflet-bar a { width: 48px; height: 48px; line-height: 46px; font-size: 30px; }
 .leaflet-container .leaflet-popup-content { font-size: 1rem; line-height: 1.4; margin: .8rem 2.4rem .8rem 1rem; }
 .leaflet-container a.leaflet-popup-close-button { width: 40px; height: 40px; font: 26px/40px var(--sans); color: var(--ink); }
-.home-view { box-shadow: 0 1px 5px rgb(0 0 0 / .4); }
+/* Рік мапи в кутку, кнопки + і − під ним */
+.stage .leaflet-top.leaflet-left { top: 2.6rem; }
 #swipe { position: absolute; top: 0; bottom: 0; width: 56px; margin-left: -28px; z-index: 900; cursor: ew-resize; touch-action: none; }
 #swipe::before { content: ""; position: absolute; left: 26px; top: 0; bottom: 0; width: 4px; background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .45); }
-#swipe::after { content: "◂ ▸"; position: absolute; top: 70%; left: 0; width: 56px; height: 56px; margin-top: -28px; border-radius: 50%; background: var(--roof); color: #fff; font: 20px/56px var(--sans); text-align: center; box-shadow: 0 0 0 2px #fff; }
+#swipe::after { content: "◂ ▸"; position: absolute; top: 50%; left: 0; width: 56px; height: 56px; margin-top: -28px; border-radius: 50%; background: var(--roof); color: #fff; font: 20px/56px var(--sans); text-align: center; box-shadow: 0 0 0 2px #fff; }
 .tag { position: absolute; top: 10px; z-index: 850; background: var(--ink); color: #fff; padding: .25rem .7rem; border-radius: 0; font-weight: 600; pointer-events: none; white-space: nowrap; }
-#tagA { left: 72px; }
+#tagA { left: 10px; }
 #tagB { right: 10px; }
 [hidden] { display: none !important; }
 .notice { position: absolute; inset: auto 1rem 2.4rem; margin: auto; width: fit-content; max-width: 30rem; z-index: 1000; background: var(--ink); color: #fff; padding: .7rem 1rem; border-radius: 0; text-align: center; }
@@ -113,28 +122,40 @@ html:has(.menu[open]) { overflow: hidden; }
 .sheet h1 { flex: 1 1 14rem; margin: 0; font: 700 1.1rem/1.3 var(--display); }
 .sheet .button { padding: .55rem 1rem; }
 
-/* Телефон і планшет сторч: мапа згори, під нею керування й опис */
-@media (max-width: 900px) and (orientation: portrait) {
-  .viewer main { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 54fr) minmax(0, 46fr); }
-  .viewer main .mapbox { order: -1; }
-  .panel { border-right: 0; border-top: 1px solid var(--line); }
-}
-@media (min-width: 620px) and (max-width: 900px) and (orientation: portrait) {
-  .tools { grid-template-columns: 1fr 1fr; column-gap: 1.6rem; }
-  .fade { grid-column: 1 / -1; }
+/* Широкий екран: опис ліворуч, знаки й аркуші праворуч */
+@container (min-width: 760px) {
+  .tools { grid-template-columns: 30rem minmax(0, 24rem); column-gap: 2rem; }
+  .panel-in { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); max-width: 76rem; }
+  .tools { grid-column: 1 / -1; }
+  .about { border-bottom: 0; }
+  .extra { border-left: 1px solid var(--line); }
 }
 @container (max-width: 340px) {
   .tools .with { gap: .35rem; }
   .tools .with label, .tools select { font-size: .92rem; }
   .tools select { padding: 0 .1rem; }
 }
-/* На низькій мапі кружок вище, щоб його не закривала підказка */
-@media (max-width: 760px), (max-height: 480px) {
-  #swipe::after { top: 45%; }
-}
-/* Телефон лежачи: керування не липне, щоб лишилося місце для опису */
+/* Телефон лежачи: 40% ширини, бо 40% висоти замало навіть для кнопок */
 @media (max-height: 480px) and (orientation: landscape) {
-  .tools { position: static; }
+  .viewer main { flex-direction: row; }
+  .stage { width: 40vw; }
+  .stage .mapbox { flex: 1; height: auto; }
+  .stage:not(.full) #full span { display: none; }
+}
+@media (max-width: 480px) {
+  .notice { bottom: 1.7rem; padding: .4rem .7rem; font-size: .9rem; line-height: 1.3; }
+}
+/* Довгі підписи («1766, відновлена») мають стати поруч із кнопкою */
+@media (max-width: 480px), (max-height: 480px) and (orientation: landscape) {
+  .stage .pager button { gap: .3rem; padding: .3rem .5rem; font-size: 1.12rem; }
+  .stage .pager #full { font-size: .9rem; }
+}
+@media (max-width: 360px) {
+  .pager #full { width: 6rem; white-space: normal; }
+}
+@media (max-width: 340px) {
+  .pager #full { width: 4.6rem; }
+  .pager #full svg { display: none; }
 }
 @media (max-width: 760px) {
   .sheet { justify-content: space-between; }

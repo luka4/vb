@@ -19,13 +19,22 @@
     <a class="button" href="./#dokumenty" data-menu>Меню</a>
   </header>
   <main>
-    <div class="panel" id="panel">
-      <div class="tools" role="group" aria-label="Керування мапою">
-        <div class="step">
-          <button type="button" id="older" title="Старіша мапа" aria-label="Старіша мапа"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6"/></svg></button>
-          <input id="years" type="range" min="0" step="1" value="0" aria-label="Рік мапи">
-          <button type="button" id="newer" title="Новіша мапа" aria-label="Новіша мапа"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg></button>
-        </div>
+    <div class="stage" id="stage">
+      <div class="mapbox">
+        <div id="map"></div>
+        <span class="tag" id="tagA"></span>
+        <span class="tag" id="tagB" hidden></span>
+        <div id="swipe" role="slider" tabindex="0" aria-label="Межа між двома мапами" aria-valuemin="0" aria-valuemax="100" hidden></div>
+        <div class="notice" id="notice" role="status" hidden></div>
+      </div>
+      <div class="pager" role="group" aria-label="Інша мапа">
+        <button type="button" id="older"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6"/></svg><span></span></button>
+        <button type="button" id="full"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="out" d="M3 7.5V3h4.5M12.5 3H17v4.5M17 12.5V17h-4.5M7.5 17H3v-4.5"/><path class="in" d="M7.5 3v4.5H3M17 7.5h-4.5V3M12.5 17v-4.5H17M3 12.5h4.5V17"/></svg><span>На весь екран</span></button>
+        <button type="button" id="newer"><span></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <div class="panel" id="panel"><div class="panel-in">
+      <div class="tools" role="group" aria-label="Порівняння мап">
         <div class="with">
           <label><input id="compare" type="checkbox" checked> Порівняти з</label>
           <select id="other" aria-label="З якою мапою порівняти"></select>
@@ -36,6 +45,7 @@
           <span>Стара</span></label>
       </div>
       <article class="about" id="about" aria-live="polite"></article>
+      <div class="extra">
       <details class="legend">
         <summary>Що означають знаки на мапах</summary>
         <ul class="signs">
@@ -76,14 +86,8 @@
           <li>Державний архів Закарпатської області, Берегове: фонд 125, кадастрові карти 1787–1944.</li>
         </ul>
       </details>
-    </div>
-    <div class="mapbox">
-      <div id="map"></div>
-      <span class="tag" id="tagA"></span>
-      <span class="tag" id="tagB" hidden></span>
-      <div id="swipe" role="slider" tabindex="0" aria-label="Межа між двома мапами" aria-valuemin="0" aria-valuemax="100" hidden></div>
-      <div class="notice" id="notice" role="status" hidden></div>
-    </div>
+      </div>
+    </div></div>
   </main>
 </body>
 </html>
