@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Великий Бичків у старих документах – варіант «Узор»</title>
+<link rel="stylesheet" href="fonts-b.css">
+<link rel="stylesheet" href="spilne.css">
+<style>
+:root{--ch:#c01f2c;--cor:#15110f;--bil:#f6f6f3;--zel:#14503c;--zhov:#f2b31c;--m:clamp(18px,3.6vw,56px)}
+body{background:var(--ch);color:var(--bil);font-family:Geologica,Arial,sans-serif;font-weight:400}
+h1,h2,h3,.vel{font-weight:900;letter-spacing:-.045em;line-height:.94}
+h2{font-size:clamp(2.3rem,1rem + 5.6vw,6.2rem)}
+h3{font-size:clamp(1.4rem,1.1rem + 1.1vw,2.1rem);letter-spacing:-.03em;line-height:1.05}
+section{padding:clamp(72px,9vw,144px) var(--m)}
+:focus-visible{outline:4px solid var(--zhov);outline-offset:2px}
+.btn{background:var(--cor);color:var(--bil)}.btn:hover{background:#000}
+.lead{font-size:clamp(1.15rem,1rem + .75vw,1.6rem);line-height:1.38;max-width:32em}
+
+header{display:flex;align-items:center;gap:32px;height:76px;padding:0 var(--m)}
+header .im{font-weight:900;letter-spacing:-.03em;font-size:1.25rem;text-decoration:none;margin-right:auto}
+header nav{display:flex;gap:28px}header nav a{text-decoration:none;padding:12px 0}header nav a:hover{text-decoration:underline}
+header .btn{min-height:44px;padding:0 20px}
+
+.pershyi{padding:clamp(20px,3vw,44px) 0 0}
+.pershyi .t{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px 48px;align-items:end;padding:0 var(--m) clamp(28px,3.4vw,48px)}
+h1{font-size:clamp(3.4rem,.4rem + 10.6vw,11rem);line-height:.84}
+.tkan{display:grid;grid-template-columns:repeat(17,minmax(0,1fr));background:var(--ch)}
+.tkan button{aspect-ratio:1;padding:3%;transition:background-color .15s}
+.tkan svg{width:100%;height:100%;shape-rendering:crispEdges}
+.tkan button:hover{background:#9f1420}.tkan button.on{background:var(--cor)}
+.khto{position:sticky;bottom:0;z-index:3;background:var(--cor);display:flex;flex-wrap:wrap;gap:4px 32px;align-items:baseline;padding:20px var(--m)}
+.khto b{font-size:clamp(1.35rem,1rem + 1.4vw,2.2rem);font-weight:900;letter-spacing:-.03em;line-height:1.1}
+.khto span{font-size:1.1rem}
+
+.yak{background:var(--bil);color:var(--cor);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,96px);align-items:center}
+.yak .velyk{background:var(--ch);padding:6%}
+.yak .velyk svg{width:100%;height:auto;shape-rendering:crispEdges}
+.yak dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 18px;margin-top:32px;align-items:center}
+.yak dt{width:44px;height:44px}
+.yak dd{font-size:1.1rem;line-height:1.35}
+.yak .pr{margin-top:28px;max-width:36em}
+
+.rody{background:var(--zel)}
+.rody .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 64px;align-items:end;margin-bottom:56px}
+.rid{display:grid;grid-template-columns:minmax(210px,1.9fr) repeat(7,minmax(0,1fr));gap:6px;align-items:center;margin-bottom:6px}
+.rid.h{font-size:1.05rem;font-weight:600;margin-bottom:14px}
+.rid b{font-size:clamp(1.3rem,1rem + 1.2vw,2.1rem);font-weight:900;letter-spacing:-.03em}
+.rid i{font-style:normal;height:64px;display:grid;place-items:center;background:#0f4131;font-weight:700;font-size:1.15rem}
+.rid i.je{background:var(--bil);color:var(--cor)}.rid i.ba{background:var(--zhov);color:var(--cor)}
+
+.pob{background:var(--zhov);color:var(--cor)}
+.pob .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(20px,3vw,48px);margin-top:48px;align-items:end}
+.pob figure{grid-column:1/8}.pob figure img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.pob figcaption{margin-top:10px;font-size:.95rem}
+.pob .ci{grid-column:8/13;display:grid;gap:40px}
+.pob blockquote{font-size:clamp(1.3rem,1.05rem + 1vw,1.9rem);line-height:1.24;font-weight:600;letter-spacing:-.015em}
+.pob .ci p{margin-top:10px}
+
+.map{background:var(--cor);padding-inline:0;padding-bottom:0}
+.map .g{padding:0 var(--m) 48px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px 64px;align-items:end}
+.map .p{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.map .p a{position:relative;display:block;overflow:hidden;text-decoration:none}
+.map .p img{width:100%;aspect-ratio:3/5;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.map .p a:hover img{transform:scale(1.05)}
+.map .p span{position:absolute;left:0;bottom:0;background:var(--cor);padding:14px var(--m) 14px 20px;font-weight:900;font-size:clamp(1.4rem,1rem + 1.6vw,2.5rem);letter-spacing:-.04em;line-height:1}
+
+.dok{background:var(--bil);color:var(--cor)}
+.dok ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:64px clamp(24px,4vw,72px);margin-top:56px}
+.dok li a{text-decoration:none;display:grid;gap:8px}.dok li a:hover h3{text-decoration:underline;text-decoration-thickness:4px}
+.dok .vel{font-size:clamp(2.6rem,1.2rem + 4vw,5rem);color:var(--ch)}
+.dok .shyr{grid-column:span 2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:end}
+.dok .shyr img{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:top}
+footer{background:var(--ch)}
+footer .t{padding:clamp(64px,8vw,120px) var(--m) 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px}
+.pas{display:flex;overflow:hidden;background:var(--cor)}.pas svg{flex:0 0 clamp(52px,5.88vw,96px);shape-rendering:crispEdges;padding:4px}
+footer small{font-size:1rem;max-width:36em;line-height:1.5}
+
+dialog.menu{width:100vw;height:100dvh;color:var(--bil);background:var(--cor);overflow:auto}
+.menu[open]{display:grid;grid-template-rows:auto repeat(4,minmax(auto,1fr))}
+.menu .v{display:flex;align-items:center;justify-content:space-between;height:76px;padding:0 var(--m);font-weight:900;font-size:1.25rem}
+.menu .v .btn{background:var(--bil);color:var(--cor);font-size:1rem;min-height:44px}
+.menu .sm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px 40px;align-items:center;padding:20px var(--m)}
+.menu .sm>a{font-size:clamp(2.6rem,1.4rem + 5vw,6rem);font-weight:900;letter-spacing:-.05em;line-height:.95;text-decoration:none}
+.menu .sm div{display:flex;flex-wrap:wrap;gap:4px 28px;font-size:clamp(1.15rem,1rem + .7vw,1.6rem);font-weight:600}
+.menu .sm div a{padding:8px 0;text-decoration:none}.menu .sm a:hover{text-decoration:underline;text-decoration-thickness:4px}
+.menu .sm{animation:vyizd .4s cubic-bezier(.2,.7,.2,1) both}.menu .sm:nth-child(3){animation-delay:.05s}.menu .sm:nth-child(4){animation-delay:.1s}.menu .sm:nth-child(5){animation-delay:.15s}
+@keyframes vyizd{from{transform:translateX(-40px);opacity:0}}
+
+@media (max-width:860px){
+ header{height:64px}header nav{display:none}
+ .pershyi .t,.yak,.rody .g,.map .g,footer .t{grid-template-columns:minmax(0,1fr)}
+ h1{font-size:clamp(3.2rem,17.4vw,7rem)}
+ .tkan{grid-template-columns:repeat(7,minmax(0,1fr))}
+ .khto{padding-block:14px;min-height:88px;align-content:center}.khto span{font-size:1rem}
+ .rid{grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-bottom:16px}.rid b{grid-column:1/-1}.rid.h{font-size:.85rem;position:sticky;top:0;background:var(--zel);padding:8px 0;text-align:center}.rid.h b{display:none}.rid i{height:46px;font-size:1rem}
+ .pob figure,.pob .ci{grid-column:1/-1}
+ .map .p{grid-template-columns:repeat(2,minmax(0,1fr))}.map .p img{aspect-ratio:1}
+ .dok ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:84px 20px}.dok .shyr{order:0;grid-column:1/-1;grid-template-columns:minmax(0,1fr)}
+ .menu .sm{grid-template-columns:minmax(0,1fr);align-content:center;gap:2px}.menu .v{height:64px}
+ .menu .sm>a{font-size:2.7rem}.menu .sm div{gap:0 16px;font-size:1.08rem}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#dok">До документів</a>
+<header>
+  <a class="im" href="b.html">Великий Бичків</a>
+  <nav aria-label="Розділи"><a href="#map">Мапи</a><a href="#dok">Описи</a><a href="#rody">Переписи</a><a href="#pob">Побут</a></nav>
+  <button class="btn" data-menu>Меню</button>
+</header>
+<main>
+  <section class="pershyi">
+    <div class="t"><h1>Великий Бичків</h1><p class="lead">Селище в старих документах: описи, переписи, мапи, газети. Нижче все село 1672 року. Один узор – один запис у списку, торкніться будь-якого.</p></div>
+    <div class="tkan" id="tkan" role="group" aria-label="119 записів опису 1672 року"></div>
+    <div class="khto" aria-live="polite"><b id="im"></b><span id="ma"></span></div>
+  </section>
+
+  <section class="yak">
+    <div class="velyk" id="velyk" data-r></div>
+    <div data-r><h2>Худоба стала узором</h2>
+      <dl id="leg"></dl>
+      <p class="pr">Це не давній гуцульський орнамент. Це дані опису 1672 року, викладені хрестиком: що багатше господарство, то густіший узор.</p>
+      <p style="margin-top:24px"><a class="btn" href="https://luka4.github.io/vb/opys-1672">Читати опис 1672 року</a></p></div>
+  </section>
+
+  <section class="rody" id="rody">
+    <div class="g"><h2 data-r>Прізвища крізь роки</h2><p class="lead" data-r>Скільки разів прізвище записано в кожному документі. Збіг ще не доводить спорідненості, але показує, де шукати.</p></div>
+    <div id="tab"></div>
+    <p style="margin-top:36px"><a class="btn" href="https://luka4.github.io/vb/perepys">Шукати своє прізвище</a></p>
+  </section>
+
+  <section class="pob" id="pob">
+    <h2 data-r>Як тут жили</h2>
+    <div class="g">
+      <figure data-r><img src="img/river.webp" width="1600" height="1200" loading="lazy" alt="Шопурка з гальковими берегами"><figcaption>Шопурка впадає в Тису біля Бичкова</figcaption></figure>
+      <div class="ci">
+        <div data-r><blockquote>Люди мають бути обережні, загартовані, вправні, а найперше сміливі.</blockquote><p>Про бокорашів, 1883 рік</p></div>
+        <div data-r><blockquote>За рік вона робить 3 веслові судна, 2 пороми, 12 рибальських човнів і 20 драбин.</blockquote><p>Про бичківську корабельню, 1882 рік</p></div>
+        <p data-r><a class="btn" href="https://luka4.github.io/vb/pobut">Побут 1796–1943 років</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="map" id="map">
+    <div class="g"><h2 data-r>Одне місце, чотири мапи</h2><p class="lead" data-r>На сайті 13 мап 1782–1955 років. Їх точно накладено на сучасну місцевість.</p></div>
+    <div class="p">
+      <a href="https://luka4.github.io/vb/mapy"><img src="img/w1782.webp" width="1000" height="700" loading="lazy" alt="Мапа 1782 року"><span>1782</span></a>
+      <a href="https://luka4.github.io/vb/mapy"><img src="img/w1896.webp" width="1000" height="700" loading="lazy" alt="Мапа 1896 року"><span>1896</span></a>
+      <a href="https://luka4.github.io/vb/mapy"><img src="img/w1940.webp" width="1000" height="700" loading="lazy" alt="Мапа 1940 року"><span>1940</span></a>
+      <a href="https://luka4.github.io/vb/mapy"><img src="img/w1955.webp" width="1000" height="700" loading="lazy" alt="Мапа 1955 року"><span>1955</span></a>
+    </div>
+  </section>
+
+  <section class="dok" id="dok">
+    <h2 data-r>Усі документи</h2>
+    <ul>
+      <li class="shyr" data-r><img src="img/t1672.webp" width="1210" height="490" loading="lazy" alt="Заголовок опису 1672 року"><a href="https://luka4.github.io/vb/opys-1672"><span class="vel">1672</span><h3>Найдавніший список</h3>119 записів із синами й худобою</a></li>
+      <li data-r><a href="https://luka4.github.io/vb/opys-1684"><span class="vel">1684</span><h3>Опис маєтку</h3>106 записів, вік господарів</a></li>
+      <li data-r><a href="https://luka4.github.io/vb/opys-1702"><span class="vel">1702</span><h3>Опис маєтку</h3>103 записи і спустілий двір</a></li>
+      <li data-r><a href="https://luka4.github.io/vb/opys-1711"><span class="vel">1711</span><h3>Опис маєтку</h3>53 записи, удвічі менше</a></li>
+      <li data-r><a href="https://luka4.github.io/vb/perepys-1715-1720"><span class="vel">1715</span><h3>Переписи 1715 і 1720</h3>87 і 67 господарств</a></li>
+      <li data-r><a href="https://luka4.github.io/vb/opys-1751"><span class="vel">1751</span><h3>Церковний огляд</h3>Три церкви й монастир</a></li>
+      <li data-r><a href="https://luka4.github.io/vb/perepys-1828"><span class="vel">1828</span><h3>Перепис</h3>Теслі суден і бондарі</a></li>
+      <li data-r><a href="https://luka4.github.io/vb/opys-1864"><span class="vel">1864</span><h3>Місцеві назви</h3>Дуброва, Кичера, Завой</a></li>
+      <li class="shyr" data-r><img src="img/street.webp" width="1600" height="900" loading="lazy" alt="Церква і вулиця у Великому Бичкові"><a href="https://luka4.github.io/vb/perepys"><span class="vel">1921</span><h3>Будинки й мешканці</h3>1139 записів, 5571 людина</a></li>
+      <li data-r><a href="https://luka4.github.io/vb/pobut"><span class="vel">1796</span><h3>Побут до 1943 року</h3>Словники, журнали, газети</a></li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <div class="t"><h2>Великий Бичків</h2><small>Сайт зібрано з відкритих архівів. Скани описів: Угорський національний архів, Hungaricana. Мапи: Wikimedia Commons, Бібліотека Конгресу, Archiwum Map WIG. Світлини: Шопурка – MSha, вулиця – Водник, CC BY-SA 3.0, Wikimedia Commons.</small></div>
+  <div class="pas" id="pas" aria-hidden="true"></div>
+</footer>
+<dialog class="menu" aria-label="Меню">
+  <div class="v"><span>Великий Бичків</span><button class="btn" data-close>Закрити</button></div>
+  <div class="sm" style="background:var(--ch)"><a href="#dok">Описи</a><div><a href="https://luka4.github.io/vb/opys-1672">1672</a><a href="https://luka4.github.io/vb/opys-1684">1684</a><a href="https://luka4.github.io/vb/opys-1702">1702</a><a href="https://luka4.github.io/vb/opys-1711">1711</a><a href="https://luka4.github.io/vb/opys-1751">1751</a><a href="https://luka4.github.io/vb/opys-1864">1864</a></div></div>
+  <div class="sm" style="background:var(--zel)"><a href="#rody">Переписи</a><div><a href="https://luka4.github.io/vb/perepys-1715-1720">1715 і 1720</a><a href="https://luka4.github.io/vb/perepys-1828">1828</a><a href="https://luka4.github.io/vb/perepys">1921</a></div></div>
+  <div class="sm" style="background:var(--zhov);color:var(--cor)"><a href="#pob">Побут</a><div><a href="https://luka4.github.io/vb/pobut">Плоти, корабельня, завод</a></div></div>
+  <div class="sm" style="background:var(--bil);color:var(--cor)"><a href="#map">Мапи</a><div><a href="https://luka4.github.io/vb/mapy">13 мап, 1782–1955</a></div></div>
+</dialog>
+<script src="dani.js"></script>
+<script src="spilne.js"></script>
+<script>
+{
+  // Узор 13×13, симетричний на чотири боки. Кожне кільце – один вид майна, кількість клітинок у ньому залежить від числа в документі.
+  const C = { cor: '#15110f', bil: '#f6f6f3', zhov: '#f2b31c', zel: '#14503c' };
+  const uzor = (p, dark) => {
+    const [, , sons, oxen, horses, cows, sheep, pigs, bees] = p, cells = {}, put = (x, y, c) => { for (const [a, b] of [[x, y], [-x, y], [x, -y], [-x, -y]]) (cells[c] ||= new Set()).add(`${a + 6},${b + 6}`); };
+    const ring = (r, n, c) => { const k = Math.min(r + 1, n); for (let i = 0; i < k; i++) { const j = i % 2 ? r - (i >> 1) : i >> 1; put(j, r - j, c); } };
+    const ink = dark ? C.bil : C.cor;
+    put(0, 0, C.bil); if (sons) ring(1, sons, C.bil);
+    ring(2, Math.ceil(bees / 3), C.zhov); ring(3, pigs, C.bil); ring(4, cows * 1.5, ink); ring(5, Math.min(3, cows), ink);
+    ring(6, oxen * 1.6, C.bil);
+    if (sheep) { const k = Math.min(3, Math.ceil(sheep / 40)); for (let i = 0; i < k; i++) for (let j = 0; j <= i; j++) put(6 - j, 6 - (i - j), C.bil); }
+    if (horses) { put(5, 3, C.zhov); put(3, 5, C.zhov); }
+    if (!sons && !oxen && !cows && !pigs) ring(1, 2, ink);
+    return `<svg viewBox="0 0 13 13" aria-hidden="true">${Object.entries(cells).map(([c, s]) => `<path fill="${c}" d="${[...s].map((t) => { const [x, y] = t.split(','); return `M${x} ${y}h1v1h-1z`; }).join('')}"/>`).join('')}</svg>`;
+  };
+  const tk = S$('#tkan'), bs = LIUDY.map((p, i) => { const b = document.createElement('button'); b.innerHTML = uzor(p); b.setAttribute('aria-label', p[1]); b.tabIndex = -1; b.onclick = () => pok(i); b.onmouseenter = () => pok(i); tk.append(b); return b; });
+  let cur = 0;
+  const pok = (i, f) => { bs[cur].classList.remove('on'); bs[cur].tabIndex = -1; cur = (i + bs.length) % bs.length; const p = LIUDY[cur], m = maino(p); bs[cur].classList.add('on'); bs[cur].tabIndex = 0; if (f) bs[cur].focus(); S$('#im').textContent = p[1]; S$('#ma').textContent = m.length ? m.join(', ') : 'майна не записано'; S$('#velyk').innerHTML = uzor(p); };
+  tk.onkeydown = (e) => { const w = innerWidth > 860 ? 17 : 7, d = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: w, ArrowUp: -w }[e.key]; if (d) { e.preventDefault(); pok(cur + d, true); } };
+  pok(LIUDY.findIndex((p) => p[1] === 'Ригор Тома'));
+  S$('#leg').innerHTML = [[C.zhov, 'Вулики, а в кутах коні'], [C.bil, 'Сини, свині, воли, вівці: від середини до країв'], [C.cor, 'Корови']].map(([c, t]) => `<dt style="background:${c === C.bil ? 'var(--ch)' : c}">${c === C.bil ? `<svg viewBox="0 0 44 44"><path fill="${c}" d="M10 10h24v24h-24z"/></svg>` : ''}</dt><dd>${t}</dd>`).join('');
+  const Y = [1672, 1684, 1702, 1711, 1715, 1720, 1921], R = [['Кузьмик', 1, 3, 4, 2, 4, 2, 37], ['Йосипчук', 1, 1, 4, 2, 2, 2, 14], ['Боднар', 1, 3, 2, 3, 2, 2, 4], ['Луцак', 1, 2, 2, 0, 1, 1, 4], ['Дякунець', 0, 1, 1, 1, 2, 0, 7], ['Цикало', 2, 3, 3, 3, 3, 1, 0], ['Павлюк', 0, 0, 0, 0, 4, 2, 23]];
+  S$('#tab').innerHTML = `<div class="rid h"><b></b>${Y.map((y) => `<span>${y}</span>`).join('')}</div>` + R.map(([n, ...v]) => `<div class="rid" data-r><b>${n}</b>${v.map((k, i) => `<i class="${k > 6 ? 'ba' : k ? 'je' : ''}" title="${Y[i]}">${k || ''}</i>`).join('')}</div>`).join('');
+  S$('#pas').innerHTML = LIUDY.slice(0, 26).map((p) => uzor(p, true)).join('');
+}
+</script>
+</body>
+</html>

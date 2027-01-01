@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Великий Бичків у старих документах – варіант «Книга»</title>
+<link rel="stylesheet" href="fonts-a.css">
+<link rel="stylesheet" href="spilne.css">
+<style>
+:root{--stil:#15201a;--stil2:#1f2d25;--papir:#e2e9e5;--papir2:#d0dbd5;--ink:#131a16;--sur:#b01f2e;--m:clamp(16px,3.4vw,52px);--tab:52px}
+body{background:var(--stil);color:var(--ink);font-family:"Sofia Sans",Arial,sans-serif}
+h1,h2,h3,.rik{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;letter-spacing:-.02em;line-height:.95}
+h2{font-size:clamp(2.6rem,1.4rem + 4.6vw,5.5rem)}
+:focus-visible{outline:3px solid var(--sur);outline-offset:3px}
+.btn{background:var(--sur);color:#fff}.btn:hover{background:#8f1622}
+
+header{display:flex;align-items:center;gap:32px;padding:0 var(--m);height:76px;color:var(--papir)}
+header .im{font:800 1.6rem/1 "Sofia Sans Condensed",sans-serif;text-decoration:none;margin-right:auto}
+header nav{display:flex;gap:28px}header nav a{text-decoration:none;padding:12px 0}header nav a:hover{text-decoration:underline}
+header .btn{min-height:44px;padding:0 20px}
+
+/* закладки по краю книги */
+.zakl{position:fixed;z-index:5;right:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:4px}
+.zakl a{display:grid;place-items:center;height:44px;width:72px;background:var(--papir2);font:700 1.05rem/1 "Sofia Sans Condensed",sans-serif;text-decoration:none;border-radius:0;transition:background-color .2s}
+.zakl a:hover,.zakl a:focus-visible{background:var(--sur);color:#fff}
+main,footer{margin:0 calc(var(--m) + var(--tab)) 0 calc(var(--m) + var(--tab))}
+@media (max-width:1100px){main,footer{margin:0 var(--m)}}
+
+/* розгорнута книга */
+.knyha{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr)}
+.knyha{background:var(--papir)}.skan>div{position:relative}
+.skan img{width:100%;height:auto}
+.skan .r{position:absolute;left:5%;right:7%;height:2.15%;transform:translateY(-50%);cursor:pointer}
+.skan .r:hover{background:rgba(176,31,46,.14)}
+.skan .r.on{background:rgba(176,31,46,.26);mix-blend-mode:multiply}
+.storinka{background:var(--papir);padding:clamp(24px,3.4vw,56px);display:flex;flex-direction:column;gap:32px}
+h1{font-size:clamp(3.1rem,6.2vw,8rem);line-height:.9;font-weight:900}
+.lead{font-size:clamp(1.2rem,1.05rem + .7vw,1.55rem);line-height:1.38;max-width:34em}
+.chyt{position:sticky;bottom:24px;margin-top:auto;background:var(--ink);color:var(--papir);padding:clamp(20px,2.2vw,32px);display:grid;gap:14px}
+.chyt h2{font-size:clamp(2rem,1.4rem + 1.8vw,3.1rem)}
+.chyt .or{font-size:1.1rem}.chyt .or i{font-style:normal;color:#ffd9dc}
+.chyt .ma{font-size:1.2rem;line-height:1.35;min-height:2.7em}
+.chyt .kn{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chyt button{background:var(--stil2);min-height:44px;padding:0 18px}.chyt button:hover{background:var(--sur)}
+.chyt .kn span{margin-left:auto}
+
+/* зміст */
+.zmist{margin-top:clamp(96px,11vw,170px);background:var(--papir);padding:clamp(24px,4vw,64px)}
+.zmist .dva{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,72px);margin-top:40px}
+.zmist li a{display:grid;grid-template-columns:minmax(150px,.8fr) minmax(0,2fr);gap:4px 24px;padding:14px 16px;margin:0 -16px;text-decoration:none;align-items:center}
+.zmist li a:hover,.zmist li a:focus-visible,.zmist li a.on{background:var(--papir2)}
+.zmist .rik{font-size:clamp(2.1rem,1.4rem + 2vw,3.4rem);font-variant-numeric:tabular-nums}
+.zmist b{display:block;font-size:1.2rem;line-height:1.25}
+.zmist .pered{position:sticky;top:24px;align-self:start}
+.zmist .pered img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top}
+.zmist .pered figcaption{margin-top:12px}
+
+/* вкладені аркуші */
+.arkushi{margin-top:clamp(96px,11vw,170px);color:var(--papir)}
+.arkushi .rjad{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(16px,2vw,32px);margin-top:48px}
+.ark{background:var(--papir);color:var(--ink);padding:clamp(22px,2.6vw,40px);display:grid;gap:18px}
+.ark blockquote{font-size:clamp(1.35rem,1.1rem + 1vw,1.95rem);line-height:1.28}
+.ark h3{font-size:clamp(1.8rem,1.3rem + 1.4vw,2.6rem)}
+.ark img{width:calc(100% + 2*clamp(22px,2.6vw,40px));max-width:none;margin:calc(-1*clamp(22px,2.6vw,40px));margin-bottom:0;aspect-ratio:16/9;object-fit:cover}
+.ark:nth-child(1){grid-column:1/8}.ark:nth-child(2){grid-column:8/13}
+.ark:nth-child(3){grid-column:1/6;background:var(--sur);color:#fff}.ark:nth-child(4){grid-column:6/13}
+.ark:nth-child(2),.ark:nth-child(3){align-content:space-between}.ark:nth-child(2) blockquote,.ark:nth-child(3) blockquote{font-size:clamp(1.45rem,1.1rem + 1.2vw,2.2rem);line-height:1.2}
+.ark a{font-weight:600;justify-self:start;padding:8px 0}
+
+/* карта на розгорт */
+.karty{margin-top:clamp(96px,11vw,170px);position:relative}
+.karty .kr{position:relative;aspect-ratio:16/9;background:var(--papir2);overflow:hidden}
+.karty .kr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.karty .kr img.on{opacity:1}
+.karty .pid{background:var(--papir);padding:clamp(24px,3vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:start}
+.karty .roky{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.karty .roky button{min-height:48px;padding:0 18px;background:var(--papir2);font:700 1.25rem/1 "Sofia Sans Condensed",sans-serif}
+.karty .roky button[aria-pressed=true]{background:var(--ink);color:#fff}
+
+.yak{margin-top:clamp(96px,11vw,170px);color:var(--papir);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,88px);align-items:center}
+.yak p{margin-top:20px;max-width:32em}.yak img{width:100%}
+footer{color:var(--papir);padding:clamp(96px,11vw,170px) 0 110px}
+footer .im{font:900 clamp(3.4rem,14.2vw,13.5rem)/.82 "Sofia Sans Condensed",sans-serif;letter-spacing:-.035em}
+footer .dol{display:flex;flex-wrap:wrap;gap:16px 48px;margin-top:36px;font-size:.95rem}footer .dol p{max-width:40em}
+
+/* меню: сторінка змісту */
+dialog.menu{width:min(760px,100vw);height:100dvh;margin-left:auto;background:var(--papir);overflow:auto}
+dialog.menu::backdrop{background:rgba(10,16,12,.72)}
+dialog.menu[open]{animation:perehorn .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes perehorn{from{transform:translateX(60px);opacity:0}}
+.menu .v{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 28px}
+.menu .v h2{font-size:clamp(2.6rem,8vw,4rem)}
+.menu ul{padding:0 28px 40px}
+.menu .hr{font:800 1.5rem/1 "Sofia Sans Condensed",sans-serif;padding:26px 0 8px}
+.menu li a{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center;min-height:56px;padding:4px 12px;margin:0 -12px;text-decoration:none}
+.menu li a:hover{background:var(--sur);color:#fff}
+.menu .rik{font-size:1.9rem}
+
+@media (max-width:860px){
+ header{height:64px}header nav{display:none}
+ .zakl{top:auto;bottom:0;left:0;right:0;transform:none;flex-direction:row;overflow-x:auto;gap:3px;background:var(--stil);padding-top:4px;scrollbar-width:none}
+ .zakl a{flex:1 0 68px;height:52px;transform:none}
+ main,footer{margin:0 16px}
+ .knyha{grid-template-columns:minmax(0,1fr)}
+ .storinka{display:contents}
+ .storinka .vst{order:0;background:var(--papir);padding:24px 20px;display:grid;gap:18px}
+ .skan{order:1;margin:0 -16px}
+ .skan img{height:auto}
+ .chyt{order:2;bottom:56px;margin:0 -16px;z-index:4;padding:16px;gap:6px}
+ .chyt .ma{font-size:1.05rem}.chyt h2{font-size:1.8rem}
+ .zmist{margin-inline:-16px;padding:32px 16px}
+ .zmist .dva,.karty .pid,.yak{grid-template-columns:minmax(0,1fr)}
+ .zmist .pered{display:none}
+ .zmist li a{grid-template-columns:118px minmax(0,1fr);gap:12px;padding:12px 16px}
+ .zmist .rik{font-size:1.9rem}
+ .ark:nth-child(n){grid-column:1/-1}
+ .karty{margin-inline:-16px}.karty .kr{aspect-ratio:4/5}
+ .menu li a{grid-template-columns:112px minmax(0,1fr);gap:12px}.menu .rik{font-size:1.55rem}
+ .menu .v,.menu ul{padding-inline:20px}
+}
+@media (min-width:600px) and (max-width:860px){.zakl a{flex-basis:0;width:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#zmist">До змісту</a>
+<header>
+  <a class="im" href="a.html">Великий Бичків</a>
+  <nav aria-label="Розділи"><a href="#karty">Мапи</a><a href="#zmist">Описи</a><a href="#zmist">Переписи</a><a href="#arkushi">Побут</a></nav>
+  <button class="btn" data-menu>Зміст</button>
+</header>
+<nav class="zakl" aria-label="Документи за роками">
+  <a href="https://luka4.github.io/vb/opys-1672">1672</a><a href="https://luka4.github.io/vb/opys-1684">1684</a><a href="https://luka4.github.io/vb/opys-1702">1702</a><a href="https://luka4.github.io/vb/opys-1711">1711</a><a href="https://luka4.github.io/vb/perepys-1715-1720">1715</a><a href="https://luka4.github.io/vb/opys-1751">1751</a><a href="https://luka4.github.io/vb/mapy">1782</a><a href="https://luka4.github.io/vb/perepys-1828">1828</a><a href="https://luka4.github.io/vb/opys-1864">1864</a><a href="https://luka4.github.io/vb/pobut">1882</a><a href="https://luka4.github.io/vb/perepys">1921</a>
+</nav>
+<main>
+  <section class="knyha">
+    <div class="skan"><div><img src="img/a1672.webp" width="1274" height="2090" alt="Рукописна сторінка 1672 року з назвою Bocsko Integra Possessio: 38 господарів, їхні сини й худоба"></div></div>
+    <div class="storinka">
+      <div class="vst" style="display:grid;gap:24px">
+        <h1>Великий Бичків у документах</h1>
+        <p class="lead">Описи маєтку, переписи, мапи й газети 1672–1955 років. Їх знайдено в архівах, прочитано й перекладено українською.</p>
+        <p><a class="btn" href="#zmist">Гортати документи</a></p>
+      </div>
+      <div class="chyt" aria-live="polite">
+        <h2 id="im">Симон Синкович</h2>
+        <p class="or">У рукописі: <i id="or">Szinkovics Simon</i></p>
+        <p class="ma" id="ma"></p>
+        <div class="kn"><button id="pop">Вище</button><button id="nas">Нижче</button><span id="nom"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="zmist" id="zmist">
+    <h2 data-r>Що є в книзі</h2>
+    <div class="dva">
+      <ul>
+        <li data-r><a href="https://luka4.github.io/vb/opys-1672" data-p="a1672" data-c="Опис 1672 року, сторінка 3"><span class="rik">1672</span><span><b>Опис маєтку</b>119 записів: господарі, желяри, їхні воли, вівці та вулики</span></a></li>
+        <li data-r><a href="https://luka4.github.io/vb/opys-1684" data-p="s1684" data-c="Опис 1684 року, сторінка 7, зі слідом води"><span class="rik">1684</span><span><b>Опис маєтку</b>106 записів, імена синів та їхній вік</span></a></li>
+        <li data-r><a href="https://luka4.github.io/vb/opys-1702" data-p="s1702" data-c="Опис 1702 року, сторінка 18"><span class="rik">1702, 1711</span><span><b>Два описи маєтку</b>Спустілий панський двір і село, що меншає</span></a></li>
+        <li data-r><a href="https://luka4.github.io/vb/perepys-1715-1720" data-p="s1711" data-c="Опис 1711 року, сторінка 2"><span class="rik">1715, 1720</span><span><b>Перші переписи</b>87 і 67 господарств, рілля та сіножаті</span></a></li>
+        <li data-r><a href="https://luka4.github.io/vb/opys-1751" data-p="w1782" data-c="Бичків на мапі 1782–1785 років, церкви позначено хрестами"><span class="rik">1751</span><span><b>Церковний огляд</b>Три дерев’яні церкви, чотири священники й монастир</span></a></li>
+        <li data-r><a href="https://luka4.github.io/vb/perepys-1828" data-p="w1896" data-c="Бичків на мапі 1896 року"><span class="rik">1828</span><span><b>Перепис</b>61 працівник маєтку, серед них теслі суден</span></a></li>
+        <li data-r><a href="https://luka4.github.io/vb/opys-1864" data-p="river" data-c="Шопурка, яка ділить Великий і Малий Бичків"><span class="rik">1864</span><span><b>Місцеві назви</b>Дуброва, Кичера, За Тисою на березі</span></a></li>
+        <li data-r><a href="https://luka4.github.io/vb/perepys" data-p="street" data-c="Церква і вулиця у Великому Бичкові"><span class="rik">1921</span><span><b>Перепис</b>1139 записів про будинки, 5571 мешканець</span></a></li>
+      </ul>
+      <figure class="pered"><img id="pimg" src="img/a1672.webp" alt="" width="1000" height="1250"><figcaption id="pcap">Опис 1672 року, сторінка 3</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="arkushi" id="arkushi">
+    <h2 data-r>Варто прочитати</h2>
+    <div class="rjad">
+      <article class="ark" data-r><img src="img/s1702.webp" alt="Рукопис 1702 року з описом панського двору" width="1200" height="1146" loading="lazy"><h3>Двір, якого вже немає</h3><blockquote>У селі Бочко є двір, уже майже спустілий. У ньому чотири кімнати під одним ґонтовим дахом.</blockquote><a href="https://luka4.github.io/vb/opys-1702">Опис 1702 року</a></article>
+      <article class="ark" data-r><h3>Сусіди з Лонки</h3><blockquote>Явних грішників немає, хіба що майже все село надто ліниве ходити до церкви.</blockquote><a href="https://luka4.github.io/vb/opys-1751">Церковний огляд 1751 року</a></article>
+      <article class="ark" data-r><h3>Ніч пожежі</h3><blockquote>Полум’я страшно освітлювало долину Тиси на милю довкола.</blockquote><p>Лист читача в газеті, квітень 1883 року: горів содовий завод.</p><a href="https://luka4.github.io/vb/pobut">Як жили в Бичкові</a></article>
+      <article class="ark" data-r><img src="img/river.webp" alt="Річка Шопурка з галькою і вербами" width="1600" height="1200" loading="lazy"><h3>Плоти за один день</h3><blockquote>Довгими весняними й літніми днями плоти проходять 90–115 кілометрів до Бичкова і Буштина за один день.</blockquote><a href="https://luka4.github.io/vb/pobut">Сплав лісу, 1883</a></article>
+    </div>
+  </section>
+
+  <section class="karty" id="karty">
+    <div class="kr"><img class="on" data-y="1782" src="img/m1782.webp" alt="Бичків на мапі 1782–1785 років"><img data-y="1896" src="img/m1896.webp" alt="Бичків на мапі 1896 року" loading="lazy"><img data-y="1940" src="img/m1940.webp" alt="Бичків на мапі 1940 року" loading="lazy"><img data-y="1955" src="img/m1955.webp" alt="Бичків на мапі 1955 року" loading="lazy"></div>
+    <div class="pid">
+      <h2>Те саме місце на мапах</h2>
+      <div><div class="roky" role="group" aria-label="Рік мапи"><button aria-pressed="true" data-y="1782">1782</button><button aria-pressed="false" data-y="1896">1896</button><button aria-pressed="false" data-y="1940">1940</button><button aria-pressed="false" data-y="1955">1955</button></div>
+      <p id="kt">Найдавніша мапа, намальована від руки. Будинки червоні, церкви позначено хрестами.</p>
+      <p style="margin-top:20px"><a class="btn" href="https://luka4.github.io/vb/mapy">Усі 13 мап</a></p></div>
+    </div>
+  </section>
+
+  <section class="yak" id="pro">
+    <img src="img/s1684b.webp" alt="Аркуш опису 1684 року зі слідом води" width="1000" height="1263" loading="lazy" data-r>
+    <div data-r><h2>Як це зроблено</h2>
+    <p>Кожен документ подано разом зі сканом або посиланням на архів. Поруч стоять оригінал і переклад, тож прочитане можна перевірити.</p>
+    <p>Знак [?] означає, що ім’я чи слово прочитано непевно. Де бракує сторінок, про це сказано прямо.</p>
+    <p>Однакове прізвище в різних роках ще не доводить спорідненості, але показує, де шукати далі.</p></div>
+  </section>
+</main>
+<footer>
+  <p class="im">Великий Бичків</p>
+  <div class="dol"><p>Скани описів: Угорський національний архів, Hungaricana. Мапи: Wikimedia Commons, Бібліотека Конгресу, Archiwum Map WIG. Світлини: Шопурка – MSha, вулиця – Водник, CC BY-SA 3.0, Wikimedia Commons.</p></div>
+</footer>
+
+<dialog class="menu" aria-label="Зміст">
+  <div class="v"><h2>Зміст</h2><button class="btn" data-close>Закрити</button></div>
+  <ul>
+    <li class="hr">Описи</li>
+    <li><a href="https://luka4.github.io/vb/opys-1672"><span class="rik">1672</span>Господарі й желяри</a></li>
+    <li><a href="https://luka4.github.io/vb/opys-1684"><span class="rik">1684</span>Родини, вік, повинності</a></li>
+    <li><a href="https://luka4.github.io/vb/opys-1702"><span class="rik">1702</span>Двір і село</a></li>
+    <li><a href="https://luka4.github.io/vb/opys-1711"><span class="rik">1711</span>Село меншає</a></li>
+    <li><a href="https://luka4.github.io/vb/opys-1751"><span class="rik">1751</span>Церкви й монастир</a></li>
+    <li><a href="https://luka4.github.io/vb/opys-1864"><span class="rik">1864</span>Місцеві назви</a></li>
+    <li class="hr">Переписи</li>
+    <li><a href="https://luka4.github.io/vb/perepys-1715-1720"><span class="rik">1715, 1720</span>Господарства й земля</a></li>
+    <li><a href="https://luka4.github.io/vb/perepys-1828"><span class="rik">1828</span>Працівники маєтку</a></li>
+    <li><a href="https://luka4.github.io/vb/perepys"><span class="rik">1921</span>Будинки й мешканці</a></li>
+    <li class="hr">Мапи й побут</li>
+    <li><a href="https://luka4.github.io/vb/mapy"><span class="rik">1782–1955</span>Мапи поверх сучасної</a></li>
+    <li><a href="https://luka4.github.io/vb/pobut"><span class="rik">1796–1943</span>Як жили в Бичкові</a></li>
+  </ul>
+</dialog>
+<script src="dani.js"></script>
+<script src="spilne.js"></script>
+<script>
+{
+  const skan = S$('.skan>div'); let cur = 0;
+  const pok = (i) => {
+    cur = (i + RIADKY.length) % RIADKY.length; const p = LIUDY[cur], m = maino(p);
+    S$('#im').textContent = p[1]; S$('#or').textContent = p[0];
+    S$('#ma').textContent = m.length ? 'Записано: ' + m.join(', ') + '.' : 'Ні синів, ні худоби не записано.';
+    S$('#nom').textContent = `Рядок ${cur + 1} із ${RIADKY.length}`;
+    S$$('.r', skan).forEach((r, k) => r.classList.toggle('on', k === cur));
+  };
+  RIADKY.forEach((y, i) => { const r = document.createElement('div'); r.className = 'r'; r.style.top = y + '%'; r.onclick = r.onmouseenter = () => pok(i); skan.append(r); });
+  S$('#pop').onclick = () => pok(cur - 1); S$('#nas').onclick = () => pok(cur + 1);
+  pok(18);
+
+  S$$('.zmist li a').forEach((a) => { a.onmouseenter = a.onfocus = () => { S$('#pimg').src = `img/${a.dataset.p}.webp`; S$('#pcap').textContent = a.dataset.c; S$$('.zmist li a').forEach((b) => b.classList.toggle('on', a === b)); }; });
+  const T = { 1782: 'Найдавніша мапа, намальована від руки. Будинки червоні, церкви позначено хрестами.', 1896: 'Найкраще надрукована з австро-угорських мап. Уже є залізниця й хімічний завод.', 1940: 'Угорська мапа. Кольором виділено ліс і річки.', 1955: 'Мапа армії США. По Тисі проходить кордон.' };
+  S$$('.roky button').forEach((b) => { b.onclick = () => { S$$('.roky button').forEach((x) => x.setAttribute('aria-pressed', x === b)); S$$('.kr img').forEach((im) => im.classList.toggle('on', im.dataset.y === b.dataset.y)); S$('#kt').textContent = T[b.dataset.y]; }; });
+}
+</script>
+</body>
+</html>
