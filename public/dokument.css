@@ -66,6 +66,10 @@
 .prose .uryvok p { margin: 0 0 .9rem; }
 .prose .uryvok p:last-child { margin: 0; }
 .prose:has(.uryvok) h3 { margin-top: 1.5rem; font-size: 1.15rem; }
+/* Газети: під кожним переказом посилання на скан */
+.hazety + .prose { margin-top: 3rem; }
+.hazety h3 { margin-top: 1.5rem; font-size: 1.15rem; }
+.hazety p:has(+ .sub) { margin-bottom: .25rem; }
 .tilo .foto { margin: 1rem 0 1.4rem; }
 .foto img { display: block; width: 100%; height: auto; }
 .foto figcaption { margin-top: .5rem; font-size: .9rem; line-height: 1.4; color: var(--muted); }
