@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Перепис 1828 року – Великий Бичків</title>
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="menyu.js" type="module"></script>
+  <link rel="stylesheet" href="perepys.css">
+  <link rel="stylesheet" href="dokument.css">
+  <script src="dokument.js" type="module"></script>
+  <script src="perepys-1828.js" type="module"></script>
+</head>
+<body class="census early dok">
+  <header class="bar">
+    <a class="brand" href="./">Великий Бичків</a>
+    <a class="button" href="./#dokumenty" data-menu>Меню</a>
+  </header>
+  <main>
+    <aside class="pro" id="pro" aria-label="Про документ">
+      <div class="pro-in">
+        <h1>Перепис 1828 року</h1>
+        <div class="fold">
+          <p>Загальнодержавний перепис, зроблений для податку. Списків два: працівники державного маєтку і господарі села. Більшої частини сільського списку серед сканів архіву немає.</p>
+          <dl class="fakty">
+            <dt>Коли</dt><dd>список маєтку закінчено 27 травня 1828 року</dd>
+            <dt>Записано</dt><dd>61 працівник маєтку і 20 господарів села</dd>
+            <dt>Немає</dt><dd>номерів 1–140 сільського списку, дітей і людей, старших за 60</dd>
+            <dt>Оригінал</dt><dd>Угорський національний архів, N&nbsp;26, №&nbsp;83</dd>
+          </dl>
+        </div>
+        <nav class="zmist u-vstupi" aria-label="Зміст">
+          <a class="vstup-lnk" href="#pro" aria-current="location">Вступ</a>
+          <div role="tablist" aria-orientation="vertical" aria-label="Розділи перепису">
+            <button type="button" role="tab" id="tab-search" aria-controls="search">Пошук</button>
+            <button type="button" role="tab" id="tab-charts" aria-controls="charts">Графіки</button>
+            <button type="button" role="tab" id="tab-notes" aria-controls="notes">Примітки</button>
+            <button type="button" role="tab" id="tab-about" aria-controls="about">Довідка</button>
+          </div>
+          <ol class="pidzmist"></ol>
+        </nav>
+      </div>
+    </aside>
+    <div class="sprava">
+      <div class="tilo" id="dokument">
+    <p id="status" role="status">Завантаження…</p>
+
+    <section id="search" role="tabpanel" aria-labelledby="tab-search" hidden>
+      <h2 class="vyd">Пошук</h2>
+      <div class="find">
+        <input id="q" type="search" placeholder="Прізвище або ім’я" aria-label="Пошук за прізвищем або іменем"
+          autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+        <div class="switch" role="group" aria-label="Який список показувати">
+          <button type="button" data-part="">Усі</button><button type="button" data-part="s">Село</button><button type="button" data-part="m">Маєток</button>
+        </div>
+      </div>
+      <div class="chips" id="hints"></div>
+      <button type="button" class="plain" id="tune" aria-expanded="false" aria-controls="filters">Фільтри й порядок</button>
+      <div class="filters" id="filters">
+        <label><span>Стан, лише село</span><select id="st"></select></label>
+        <label><span>Заняття, лише маєток</span><select id="job"></select></label>
+        <label><span>Дорослих 18–60 років</span><select id="size"></select></label>
+        <label><span>Порядок</span><select id="sort"></select></label>
+      </div>
+      <div class="found"><p id="count" role="status"></p><div class="chips" id="active"></div></div>
+      <div id="list"></div>
+    </section>
+
+    <section id="charts" role="tabpanel" aria-labelledby="tab-charts" hidden>
+      <h2 class="vyd">Графіки</h2>
+      <div class="scope"><p>Натисніть на стовпчик або рядок, щоб побачити ці господарства в пошуку.</p></div>
+      <div id="tiles"></div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section id="notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
+      <h2 class="vyd">Примітки</h2>
+      <p class="lead">Що писарі записали про людей маєтку. Курсивом латинський оригінал, поруч переклад. Примітка про кожного працівника є в його картці.</p>
+      <div id="notes-list"></div>
+      <p class="lead">Латину прочитано зі сканів, скорочення розкрито, а знак [?] стоїть там, де прочитання непевне.</p>
+    </section>
+
+    <section id="about" class="prose" role="tabpanel" aria-labelledby="tab-about" hidden>
+      <h2 class="vyd">Довідка</h2>
+      <h2>Що це за перепис</h2>
+      <p>Загальнодержавний перепис Угорського королівства, зроблений для податку. Поіменно записано лише голів господарств. Для кожного вказано, скільки в ньому людей віком від 18 до 60 років і скільки з них дорослих синів та дочок. Діти й старші за 60 не враховані, тож кількість жителів із цих списків не порахувати.</p>
+      <h2>Чому списків два</h2>
+      <ul>
+        <li><b>Село</b>: звичайний список платників податку, селян із наділом і желярів.</li>
+        <li><b>Маєток</b>: окремий реєстр людей, які працювали на державний маєток. Це теслі суден, бондарі, гайдуки та їхні вдови. Його закінчено 27 травня 1828 року.</li>
+      </ul>
+      <h2>Де решта села</h2>
+      <p>У теці архіву 96 сканів, але зі списку села там лише один аркуш, номери 141–160. На ньому є підсумок за всі 160 номерів. Аркушів 1–140 серед сканів немає. Чи були номери після 160, невідомо. Можливо, скани іншого зошита з такими самими номерами замінили їх у базі. Папери варто запитати в архіві: N 26, комітат Мараморош, № 83.</p>
+      <p>Тому, якщо прізвища тут немає, це не означає, що родина не жила в Бичкові 1828 року. Наприклад, Лукачуків серед видимих 81 запису немає, але більшої частини села ми не бачимо.</p>
+      <h2>Чи є тут Малий Бичків</h2>
+      <p>Ні. У тому самому переписі є село «Kis Botsko» із 60 господарями, але це Bocicoel у Румунії. <a id="a-kis" target="_blank" rel="noopener noreferrer">Зведення податкових боргів</a> з тієї самої теки ставить його поруч із Петровою, Вишеу, Боршею та Йодом. Імена там румунські: Muss Vitolomei, Rád Onyizin, Dumitrán Juon. Окремого запису для нашого Малого Бичкова не знайдено.</p>
+      <h2>Чи є нумерація будинків</h2>
+      <p>Ні. Номер біля імені – це порядковий номер у списку, а не номер хати.</p>
+      <h2>Як читати</h2>
+      <ul>
+        <li><b>Селянин із наділом</b>, colonus: мав селянську землю.</li>
+        <li><b>Желяр</b>, inquilinus: мав хату, але без наділу.</li>
+        <li><b>Мірка</b>, pozsonyi mérő: міра зерна. Нею рахували, скільки господар висіває.</li>
+        <li><b>Косар</b>: сіножаті міряли тим, скільки людей потрібно, щоб їх скосити.</li>
+        <li><b>Тесля суден</b>, naupega: будував судна, якими сплавляли сіль.</li>
+        <li><b>Бондар</b>, vietor: робив діжки.</li>
+        <li><b>Тартак [?]</b>, runcina: у словниках це рубанок. Але один із майстрів названий буштинським, тож ідеться радше про майстерню чи пилораму. Певності немає.</li>
+        <li><b>На договорі</b>, conventionatus: мав постійну платню від маєтку. <b>На утриманні</b>, provisionatus: отримував допомогу після служби або як вдова.</li>
+        <li>Знак ≈ біля прізвища означає, що написання різне і збіг лише ймовірний. Однакове прізвище ще не доводить спорідненості.</li>
+      </ul>
+      <h2>Наскільки це точно</h2>
+      <ul>
+        <li>Імена й числа прочитано зі сканів. База архіву розпізнала їх автоматично, з багатьма помилками.</li>
+        <li>Підсумки писарів збіглися з рядками: маєток – 145 осіб, 24 сини, 19 дочок, 63 корови й 2 коні. На аркуші села збіглося все: люди, посіви та сіножаті.</li>
+        <li>Не збіглося одне: у реєстрі маєтку 61 людина, а будинків писар нарахував 60.</li>
+        <li>Українське читання імен приблизне. Поруч завжди є оригінал.</li>
+        <li>Аркуша з худобою селян серед сканів немає.</li>
+      </ul>
+      <h2>Джерела</h2>
+      <p>Угорський національний архів, N 26, комітат Мараморош, № 83: <a id="a-s" target="_blank" rel="noopener noreferrer">аркуш села</a>, <a id="a-m" target="_blank" rel="noopener noreferrer">обкладинка реєстру маєтку</a>. Скани окремих аркушів є в картках.</p>
+    </section>
+      </div>
+    </div>
+  </main>
+  <div id="tip" hidden></div>
+</body>
+</html>

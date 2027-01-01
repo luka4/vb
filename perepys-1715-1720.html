@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Переписи 1715 і 1720 років – Великий Бичків</title>
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="menyu.js" type="module"></script>
+  <link rel="stylesheet" href="perepys.css">
+  <link rel="stylesheet" href="dokument.css">
+  <script src="dokument.js" type="module"></script>
+  <script src="perepys-1715-1720.js" type="module"></script>
+</head>
+<body class="census early dok">
+  <header class="bar">
+    <a class="brand" href="./">Великий Бичків</a>
+    <a class="button" href="./#dokumenty" data-menu>Меню</a>
+  </header>
+  <main>
+    <aside class="pro" id="pro" aria-label="Про документ">
+      <div class="pro-in">
+        <h1>Переписи 1715 і 1720 років</h1>
+        <div class="fold">
+          <p>Перші загальнодержавні переписи Угорського королівства. Їх робили для податку, тому записували лише голів господарств, їхню ріллю та сіножаті.</p>
+          <dl class="fakty">
+            <dt>Записано</dt><dd>87 садиб 1715 року, з них 25 покинутих, і 67 господарств 1720 року</dd>
+            <dt>Немає</dt><dd>дружин, дітей і номерів хат</dd>
+            <dt>Оригінал</dt><dd>Угорський національний архів, N&nbsp;78 і N&nbsp;79</dd>
+          </dl>
+        </div>
+        <nav class="zmist u-vstupi" aria-label="Зміст">
+          <a class="vstup-lnk" href="#pro" aria-current="location">Вступ</a>
+          <div role="tablist" aria-orientation="vertical" aria-label="Розділи переписів">
+            <button type="button" role="tab" id="tab-search" aria-controls="search">Пошук</button>
+            <button type="button" role="tab" id="tab-charts" aria-controls="charts">Графіки</button>
+            <button type="button" role="tab" id="tab-notes" aria-controls="notes">Примітки</button>
+            <button type="button" role="tab" id="tab-about" aria-controls="about">Довідка</button>
+          </div>
+          <ol class="pidzmist"></ol>
+        </nav>
+      </div>
+    </aside>
+    <div class="sprava">
+      <div class="tilo" id="dokument">
+    <p id="status" role="status">Завантаження…</p>
+
+    <section id="search" role="tabpanel" aria-labelledby="tab-search" hidden>
+      <h2 class="vyd">Пошук</h2>
+      <div class="find">
+        <input id="q" type="search" placeholder="Прізвище або ім’я" aria-label="Пошук за прізвищем або іменем"
+          autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+        <div class="switch" role="group" aria-label="Який перепис показувати">
+          <button type="button" data-year="">Обидва</button><button type="button" data-year="1715">1715</button><button type="button" data-year="1720">1720</button>
+        </div>
+      </div>
+      <div class="chips" id="hints"></div>
+      <button type="button" class="plain" id="tune" aria-expanded="false" aria-controls="filters">Фільтри й порядок</button>
+      <div class="filters" id="filters">
+        <label><span>Господарство</span><select id="st"></select></label>
+        <label><span>Наділ, лише 1715</span><select id="sess"></select></label>
+        <label><span>Рілля</span><select id="land"></select></label>
+        <label><span>Порядок</span><select id="sort"></select></label>
+      </div>
+      <div class="found"><p id="count" role="status"></p><div class="chips" id="active"></div></div>
+      <div id="list"></div>
+    </section>
+
+    <section id="charts" role="tabpanel" aria-labelledby="tab-charts" hidden>
+      <h2 class="vyd">Графіки</h2>
+      <div class="scope"><p>Натисніть на стовпчик або рядок, щоб побачити ці господарства в пошуку.</p></div>
+      <div id="tiles"></div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section id="notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
+      <h2 class="vyd">Примітки</h2>
+      <p class="lead">Що писарі зазначили про землю, ліс, річки й заробітки села. Курсивом латинський оригінал, поруч переклад.</p>
+      <div id="notes-list"></div>
+      <p class="lead">Латину прочитано зі сканів, скорочення розкрито, а знак [?] стоїть там, де прочитання непевне. Кубул – міра зерна, нею міряли й ріллю. Суми без позначки стоять у стовпці флоринів.</p>
+    </section>
+
+    <section id="about" class="prose" role="tabpanel" aria-labelledby="tab-about" hidden>
+      <h2 class="vyd">Довідка</h2>
+      <h2>Що це за переписи</h2>
+      <p>Перші загальнодержавні переписи Угорського королівства. Їх робили для податку, тому записували лише голів господарств і те, що вони мали. Дружин, дітей та інших мешканців немає, тож кількість жителів із цих списків не порахувати.</p>
+      <h2>Чи є тут Малий Бичків</h2>
+      <p>Окремого запису для нього немає. У 1715 році село названо «Nagj Bocsko», тобто Великий Бичків, у 1720 році просто «Bocsko». Архів зазначає, що назва могла охоплювати й частину за Тисою, нинішній Bocicoiu Mare в Румунії. Чи враховано людей із Малого Бичкова, документ не каже.</p>
+      <p>Запис «Kiss Bacsko» (Малий Бочків) у тих самих переписах архів відносить до Bocicoel у Румунії. Прізвища в ньому інші, тому тут його немає.</p>
+      <h2>Чи є нумерація</h2>
+      <p>Ні. Немає ні номерів будинків, ні порядкових номерів. Числа біля імен на цьому сайті лише показують, яким за рахунком людину записано. Великі цифри олівцем на сканах – це архівна нумерація сторінок.</p>
+      <h2>Як читати</h2>
+      <ul>
+        <li><b>Селянин із наділом</b>, colonus: мав від восьмої частини до половини повного селянського наділу.</li>
+        <li><b>Желяр</b>, inquilinus: жив без наділу, зазвичай майже без землі.</li>
+        <li><b>Покинута садиба</b>, deserta: наділ 1715 року, який на час перепису стояв пусткою. Поруч записано, скільки років.</li>
+        <li><b>Кубул</b>: міра зерна. Ріллю міряли тим, скільки зерна на ній висівали. У 1715 році поля поділяли на два клини, тут їх додано.</li>
+        <li><b>Сіножаті</b> у 1715 році рахували в косарях, тобто скільки людей їх викошує, а в 1720 році в возах сіна.</li>
+        <li>Знак ≈ біля родини означає, що написання різне і збіг лише ймовірний. Однакове прізвище ще не доводить спорідненості.</li>
+      </ul>
+      <h2>Чому список 1720 року бичківський</h2>
+      <p>Архів прив’язав його до Рахова. Проте в примітках ідеться про Тису й Шопурку, а Шопурка впадає в Тису саме біля Бичкова. Імена повторюють список 1715 року: Мирон Шанта, Семен Гук, Яків Шупета. До того ж Рахів у 1720 році має свій окремий запис, «Bocsko Raho».</p>
+      <h2>Наскільки це точно</h2>
+      <ul>
+        <li>Імена взято з бази архіву й звірено зі сканами. Де прочитання інше, це зазначено біля імені. Трьох імен 1720 року в базі немає, їх додано зі скана.</li>
+        <li>Українське читання імен приблизне, адже писали їх латиною або на угорський лад. Поруч завжди є оригінал.</li>
+        <li>Числа виписано зі сканів. Суми збіглися з підсумками писарів: 1715 рік – 11 наділів, 1317 кубулів і 241 косар, 1720 рік – 54 кубули й 33½ воза.</li>
+        <li>Не збіглося одне: покинуті садиби за рядками складають 6½ наділу, а писар підсумував 7½.</li>
+        <li>Рілля 1720 року записана в десятки разів меншою, ніж 1715-го. Причини документ не пояснює, тому порівнювати ці числа напряму не варто.</li>
+      </ul>
+      <h2>Джерела</h2>
+      <p>Угорський національний архів: <a id="a-1715" target="_blank" rel="noopener noreferrer">перепис 1715 року, N 78</a>, і <a id="a-1720" target="_blank" rel="noopener noreferrer">перепис 1720 року, N 79</a>. На обох сторінках є скани.</p>
+    </section>
+      </div>
+    </div>
+  </main>
+  <div id="tip" hidden></div>
+</body>
+</html>

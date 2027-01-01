@@ -1,0 +1,80 @@
+/* Головна сторінка: доповнює style.css */
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+.home { height: auto; overflow-x: clip; }
+.home h1, .home h2, .home h3, .home p, .home figure { margin: 0; }
+.home h1, .home h2, .home .rik { font-family: var(--display); font-weight: 800; letter-spacing: -.02em; line-height: .95; text-wrap: balance; }
+.home h2 { font-size: clamp(2.3rem, 1.2rem + 3.7vw, 4.8rem); }
+.home .vstup { font-size: clamp(1.08rem, .95rem + .5vw, 1.35rem); line-height: 1.42; }
+.home main img { display: block; }
+.home > .bar { position: sticky; top: 0; z-index: 9; }
+
+/* Мапа, що змінюється за роками */
+.mapa { position: relative; height: calc(100svh - 4rem); min-height: 34rem; overflow: hidden; background: var(--lis); }
+.mapa > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; opacity: 0; transition: opacity .5s; }
+.mapa > img.on { opacity: 1; }
+.kart { position: absolute; left: var(--m); top: clamp(1rem, 3.6vw, 3.1rem); width: min(34rem, 46vw); background: var(--paper); padding: clamp(1.2rem, 2.6vw, 2.2rem); display: grid; gap: 1.1rem; }
+.home h1 { font-size: clamp(3rem, 1.4rem + 5.6vw, 6.6rem); font-weight: 900; line-height: .88; }
+.chas { position: absolute; left: var(--m); right: var(--m); bottom: clamp(1rem, 3.6vw, 3.1rem); background: var(--lis); color: var(--paper); display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.1fr); gap: .6rem 2.2rem; align-items: center; padding: 1rem 1.6rem; }
+.chas .rik { font-size: clamp(2.7rem, 1.8rem + 2.6vw, 4.6rem); min-width: 1.8em; font-variant-numeric: tabular-nums; }
+.chas label { display: grid; }
+.chas input { -webkit-appearance: none; appearance: none; width: 100%; height: 2.5rem; background: none; margin: 0; cursor: grab; }
+.chas input::-webkit-slider-runnable-track { height: 8px; background: var(--luh); }
+.chas input::-moz-range-track { height: 8px; background: var(--luh); }
+.chas input::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; margin-top: -11px; border-radius: 50%; background: var(--roof); border: 4px solid var(--paper); }
+.chas input::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: var(--roof); border: 4px solid var(--paper); }
+.chas :focus-visible { outline-color: var(--luh); }
+
+/* Річка з документами */
+.richka { position: relative; padding: clamp(4rem, 8vw, 7rem) var(--m); }
+.ruslo { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.ruslo path { fill: none; stroke: var(--voda); stroke-width: clamp(18px, 2.6vw, 38px); vector-effect: non-scaling-stroke; }
+.plit { position: absolute; left: 0; top: 0; width: clamp(30px, 3.6vw, 54px); z-index: 2; pointer-events: none; will-change: transform; }
+.pochatok { position: relative; z-index: 1; max-width: min(31rem, 40vw); }
+.pochatok .vstup { margin-top: 1.1rem; }
+.st { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) clamp(7rem, 16vw, 14rem) minmax(0, 1fr); margin-top: clamp(5rem, 9vw, 8.2rem); align-items: center; }
+.st figure { grid-area: 1 / 1; }
+.st .s { grid-area: 1 / 3; display: grid; gap: .8rem; justify-items: start; }
+.st:nth-of-type(even) figure { grid-column: 3; }
+.st:nth-of-type(even) .s { grid-column: 1; }
+.st img { width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; object-position: top; }
+.st figcaption { margin-top: .5rem; font-size: .85rem; }
+.st .rik { font-size: clamp(3.8rem, 1.8rem + 6.4vw, 7.8rem); line-height: .85; color: var(--voda); }
+.st h2 { font-size: clamp(1.9rem, 1.2rem + 1.9vw, 3rem); }
+.st .s a { color: var(--ink); font-weight: 600; padding: .4rem 0; text-decoration-thickness: 2px; }
+
+/* Список документів будує menyu.js */
+.dokumenty { background: var(--lis); color: var(--paper); padding: clamp(4rem, 8vw, 7rem) var(--m); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 2.2rem clamp(1.8rem, 6vw, 6rem); }
+.dokumenty .vstup { margin-top: 1.1rem; max-width: 30rem; }
+.dokumenty ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.5rem), 1fr)); gap: .2rem 1.8rem; align-content: start; }
+.dokumenty li a { display: grid; grid-template-columns: 6.9rem minmax(0, 1fr); gap: .9rem; align-items: center; min-height: 3.6rem; padding: .4rem .8rem; margin: 0 -.8rem; color: inherit; text-decoration: none; }
+.dokumenty li a:hover { background: #3c5143; }
+.dokumenty li b { font: 700 1.6rem/1 var(--display); white-space: nowrap; }
+.dokumenty :focus-visible { outline-color: var(--luh); }
+
+.sohodni { position: relative; }
+.sohodni > img { width: 100%; height: min(92svh, 56vw); min-height: 26rem; object-fit: cover; }
+.sohodni .kart { top: auto; bottom: 0; left: 0; width: min(calc(var(--m) + 34rem), 60vw); padding-left: var(--m); }
+.home footer { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 1rem clamp(1.8rem, 6vw, 6rem); padding: 2.6rem var(--m) 3.2rem; font-size: .9rem; }
+.home footer .brand { padding: 0; font-size: 2rem; }
+.home footer p { max-width: 34rem; }
+
+.zhde { opacity: 0; transform: translateY(24px); transition: opacity .6s cubic-bezier(.2, .7, .2, 1), transform .6s cubic-bezier(.2, .7, .2, 1); }
+.zhde.vydno { opacity: 1; transform: none; }
+
+@media (max-width: 760px) {
+  .mapa { height: auto; min-height: 0; overflow: visible; display: grid; }
+  .mapa > img { position: static; grid-area: 2 / 1; height: 42svh; }
+  .mapa .kart { position: static; width: auto; grid-area: 1 / 1; padding: 1rem var(--m) 1.3rem; gap: .8rem; }
+  .home h1 { font-size: clamp(3rem, 15.5vw, 5.4rem); }
+  .chas { position: static; grid-area: 3 / 1; grid-template-columns: auto minmax(0, 1fr); padding: .6rem var(--m) 1rem; gap: .2rem 1.1rem; }
+  .chas p { grid-column: 1 / -1; min-height: 3em; }
+  .richka { padding-left: 4.2rem; }
+  .pochatok { max-width: none; }
+  .st { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; margin-top: 6rem; }
+  .st:nth-of-type(n) figure { grid-area: 2 / 1; }
+  .st:nth-of-type(n) .s { grid-area: 1 / 1; }
+  .dokumenty, .home footer { grid-template-columns: minmax(0, 1fr); }
+  .sohodni > img { height: 60svh; min-height: 0; }
+  .sohodni .kart { position: static; width: auto; padding: 1.5rem var(--m); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

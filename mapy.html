@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Мапи – Великий Бичків</title>
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="menyu.js" type="module"></script>
+  <script src="vendor/leaflet.js" defer></script>
+  <script src="mapy.js" type="module"></script>
+</head>
+<body class="viewer">
+  <header class="bar">
+    <a class="brand" href="./">Великий Бичків</a>
+    <a class="button" href="./#dokumenty" data-menu>Меню</a>
+  </header>
+  <main>
+    <div class="mapbox stage" id="stage">
+      <div id="map"></div>
+      <span class="tag" id="tagA"></span>
+      <span class="tag" id="tagB" hidden></span>
+      <div id="swipe" role="slider" tabindex="0" aria-label="Межа між двома мапами" aria-valuemin="0" aria-valuemax="100" hidden></div>
+      <div class="notice" id="notice" role="status" hidden></div>
+      <div class="pager" role="group" aria-label="Інша мапа">
+        <button type="button" id="older"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6"/></svg><span></span></button>
+        <button type="button" id="full"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="out" d="M3 7.5V3h4.5M12.5 3H17v4.5M17 12.5V17h-4.5M7.5 17H3v-4.5"/><path class="in" d="M7.5 3v4.5H3M17 7.5h-4.5V3M12.5 17v-4.5H17M3 12.5h4.5V17"/></svg><span>На весь екран</span></button>
+        <button type="button" id="newer"><span></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <div class="panel" id="panel"><div class="panel-in">
+      <div class="tools" role="group" aria-label="Порівняння мап">
+        <div class="with">
+          <label><input id="compare" type="checkbox" checked> Порівняти з</label>
+          <select id="other" aria-label="З якою мапою порівняти"></select>
+          <button type="button" id="fade" title="Прозорість старої мапи" aria-label="Прозорість старої мапи" aria-expanded="false" aria-controls="fader"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path class="half" d="M10 3a7 7 0 0 1 0 14z"/></svg></button>
+        </div>
+        <label class="fade" id="fader" hidden><span>Сучасна</span>
+          <input id="opacity" type="range" min="0" max="100" value="100" aria-label="Перехід від сучасної мапи до старої">
+          <span>Стара</span></label>
+      </div>
+      <article class="about" id="about" aria-live="polite"></article>
+      <div class="extra">
+      <details class="legend">
+        <summary>Що означають знаки на мапах</summary>
+        <ul class="signs">
+          <li><img src="znaky/church.webp" alt="" width="48" height="48"> Церква</li>
+          <li><img src="znaky/church2.webp" alt="" width="48" height="48"> Церква з двома вежами</li>
+          <li><img src="znaky/chapel.webp" alt="" width="48" height="48"> Каплиця</li>
+          <li><img src="znaky/cemetery.webp" alt="" width="48" height="48"> Цвинтар</li>
+          <li><img src="znaky/synagogue.webp" alt="" width="48" height="48"> Синагога</li>
+          <li><img src="znaky/house.webp" alt="" width="48" height="48"> Будинок</li>
+          <li><img src="znaky/mill.webp" alt="" width="48" height="48"> Водяний млин</li>
+          <li><img src="znaky/sawmill.webp" alt="" width="48" height="48"> Тартак</li>
+        </ul>
+        <p>Знаки взято з мапи 1955 року. На австро-угорських і чехословацьких мапах вони схожі.</p>
+        <dl>
+          <dt>N., Nagy, V., Vel.</dt><dd>Великий</dd>
+          <dt>K., Kis, M., Malý</dt><dd>Малий</dd>
+          <dt>E. St., Ž. st., Va.</dt><dd>залізнична станція</dd>
+          <dt>H. St., Zast., Vm.</dt><dd>зупинка поїзда</dd>
+          <dt>W. H.</dt><dd>корчма</dd>
+          <dt>p., patak, potok</dt><dd>потік</dd>
+        </dl>
+      </details>
+      <details class="more">
+        <summary>Цілі аркуші мап</summary>
+        <p>Скани цілих мап з полями й підписами. Їх можна наблизити або завантажити.</p>
+        <ul class="scans" id="scans"></ul>
+      </details>
+      <details class="more">
+        <summary>Де шукати номери будинків</summary>
+        <p>На цих мапах номерів будинків немає. Вони є в переписі 1921 року і можуть бути в інших джерелах:</p>
+        <ul>
+          <li><a href="perepys">Перепис 1921 року</a>: старі й нові номери будинків, власники та мешканці.</li>
+          <li><a href="https://matrikula.blog.hu/2026/12/23/karpatalja_maramaros_varmegyei_anyakonyvek_l-z" rel="noreferrer">Метричні книги, перелік</a>: шукати Nagybocskó. Номер вписували не завжди, для перегляду потрібен безкоштовний вхід у FamilySearch.</li>
+          <li><a href="https://maps.arcanum.com/beregovo/" rel="noreferrer">Кадастрові карти Закарпаття</a> і <a href="https://maps.arcanum.com/en/map/cadastral/" rel="noreferrer">кадастрові мапи XIX ст.</a>: на них номери ділянок.</li>
+          <li><a href="https://maps.arcanum.com/en/map/hungary1941/" rel="noreferrer">Військова зйомка Угорщини 1941 року</a>.</li>
+          <li><a href="https://maps.hungaricana.hu/en/" rel="noreferrer">Hungaricana</a>: кадастрові матеріали, фонд S 79.</li>
+          <li><a href="https://digitalcollections.iu.edu/concern/images/j0990q177" rel="noreferrer">Радянська військова мапа «Над-Бочко»</a>, 1:100 000.</li>
+          <li>Державний архів Закарпатської області, Берегове: фонд 125, кадастрові карти 1787–1944.</li>
+        </ul>
+      </details>
+      </div>
+    </div></div>
+  </main>
+</body>
+</html>

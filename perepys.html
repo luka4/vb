@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Перепис 1921 року – Великий Бичків</title>
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="menyu.js" type="module"></script>
+  <link rel="stylesheet" href="perepys.css">
+  <link rel="stylesheet" href="dokument.css">
+  <script src="dokument.js" type="module"></script>
+  <script src="perepys.js" type="module"></script>
+</head>
+<body class="census dok">
+  <header class="bar">
+    <a class="brand" href="./">Великий Бичків</a>
+    <a class="button" href="./#dokumenty" data-menu>Меню</a>
+  </header>
+  <main>
+    <aside class="pro" id="pro" aria-label="Про документ">
+      <div class="pro-in">
+        <h1>Перепис 1921 року</h1>
+        <div class="fold">
+          <p>Чехословацький перепис: хто володів кожним будинком і хто в ньому жив. Для частини хат записано і старий номер, і новий.</p>
+          <dl class="fakty">
+            <dt>Де</dt><dd>Великий Бичків, Малий Бичків і Новоселиця</dd>
+            <dt>Записано</dt><dd>1139 записів про будинки, 5571 мешканець</dd>
+            <dt>Неповне</dt><dd>народність виписано лише для частини будинків</dd>
+            <dt>Оригінал</dt><dd>архів Hungaricana: <a href="https://library.hungaricana.hu/en/view/KANepszaml_012_Nagybocsko_Nagybocsko__158_VelikijBicskiv-NagyBocsko/?pg=0&amp;layout=s" target="_blank" rel="noopener noreferrer">Великий Бичків</a>, <a href="https://library.hungaricana.hu/en/view/KANepszaml_012_Nagybocsko_Kisbocsko__157_MaliBicskiv-Kisbocsko/?pg=0&amp;layout=s" target="_blank" rel="noopener noreferrer">Малий Бичків</a></dd>
+          </dl>
+        </div>
+        <nav class="zmist u-vstupi" aria-label="Зміст">
+          <a class="vstup-lnk" href="#pro" aria-current="location">Вступ</a>
+          <div role="tablist" aria-orientation="vertical" aria-label="Розділи перепису">
+            <button type="button" role="tab" id="tab-search" aria-controls="search">Пошук</button>
+            <button type="button" role="tab" id="tab-charts" aria-controls="charts">Графіки</button>
+            <button type="button" role="tab" id="tab-about" aria-controls="about">Довідка</button>
+          </div>
+          <ol class="pidzmist"></ol>
+        </nav>
+      </div>
+    </aside>
+    <div class="sprava">
+      <div class="tilo" id="dokument">
+    <p id="status" role="status">Завантаження…</p>
+
+    <section id="search" role="tabpanel" aria-labelledby="tab-search" hidden>
+      <h2 class="vyd">Пошук</h2>
+      <div class="find">
+        <input id="q" type="search" placeholder="Прізвище, ім’я або № будинку" aria-label="Пошук за прізвищем, іменем або номером будинку"
+          autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+        <div class="switch" role="group" aria-label="Що показувати">
+          <button type="button" data-view="houses">Будинки</button><button type="button" data-view="people">Люди</button>
+        </div>
+      </div>
+      <div class="chips" id="hints"></div>
+      <button type="button" class="plain" id="tune" aria-expanded="false" aria-controls="filters">Фільтри й порядок</button>
+      <div class="filters" id="filters">
+        <label><span>Місцевість</span><select id="d"></select></label>
+        <label><span>Народність</span><select id="e"></select></label>
+        <div class="years" role="group" aria-label="Рік народження"><span>Рік народження</span>
+          <input id="from" type="number" inputmode="numeric" min="1830" max="1921" placeholder="від" aria-label="Рік народження від">
+          <input id="to" type="number" inputmode="numeric" min="1830" max="1921" placeholder="до" aria-label="Рік народження до"></div>
+        <label><span>Порядок</span><select id="sort"></select></label>
+      </div>
+      <div class="found"><p id="count" role="status"></p><div class="chips" id="active"></div></div>
+      <div id="list"></div>
+      <button type="button" class="plain" id="more" hidden>Показати ще</button>
+    </section>
+
+    <section id="charts" role="tabpanel" aria-labelledby="tab-charts" hidden>
+      <h2 class="vyd">Графіки</h2>
+      <div class="scope"><label><span>Місцевість</span><select id="cd"></select></label>
+        <p>Натисніть на стовпчик, рядок або крапку, щоб побачити цих людей чи будинки в пошуку.</p></div>
+      <div id="tiles"></div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section id="about" class="prose" role="tabpanel" aria-labelledby="tab-about" hidden>
+      <h2 class="vyd">Довідка</h2>
+      <h2>Що тут є</h2>
+      <ul>
+        <li><b>Списки будинків, повністю.</b> Усі десять районів, номери 1–1132 і 1138. Номерів 1133–1137 у списках немає, натомість п’ять номерів записано двічі, тому записів 1138, як і в підсумку перепису. Ще один аркуш має відірваний номер, його додано окремо як «б/н».</li>
+        <li><b>Родинні аркуші, усі, що є в обох томах.</b> Мешканців виписано поіменно для <span id="a-fam"></span> будинків. Для заселених будинків <span id="a-miss"></span> аркушів серед сканів немає.</li>
+        <li><b>Народність, частково.</b> Її виписано для <span id="a-nat"></span> будинків, переважно № 318–423, 530–742 і Новоселиця.</li>
+      </ul>
+      <h2>Як читати</h2>
+      <ul>
+        <li>Знак (?) означає, що напис нечіткий. Імена записували різні переписувачі угорською, словацькою і чеською, тому поруч подано написання з оригіналу.</li>
+        <li>У списку будинків записано власника дому. Родина могла жити і в чужому домі, тож шукайте також серед людей.</li>
+        <li>Якщо в аркуші мешканця записано без прізвища, сірим показано, до чиєї родини він належить. Це висновок із порядку записів, а не напис в оригіналі.</li>
+        <li>Старі номери у списках є лише в районах 1 і 2. Для інших районів їх додано з родинних аркушів.</li>
+        <li>Вік приблизний: 1921 мінус рік народження.</li>
+        <li>Казенний означає, що дім належав державі, в оригіналі «erársky».</li>
+        <li>Стать у переписних даних не виписано. Для графіків її визначено за роллю в родині та іменем.</li>
+      </ul>
+      <h2>Райони перепису</h2>
+      <div class="scroll"><table id="districts"></table></div>
+      <p>Підсумок самого перепису – 5582 особи, сума за списками – 5571. Різниця припадає на райони 1 і 8, де ревізори виправляли підсумки.</p>
+      <h2>Джерела</h2>
+      <p>Скани зберігає архів Hungaricana: <a id="a-v" target="_blank" rel="noopener noreferrer">том Великого Бичкова, 540 кадрів</a>, і <a id="a-m" target="_blank" rel="noopener noreferrer">том Малого Бичкова, 725 кадрів</a>.</p>
+    </section>
+      </div>
+    </div>
+  </main>
+  <div id="tip" hidden></div>
+</body>
+</html>
